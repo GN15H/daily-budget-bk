@@ -16,6 +16,7 @@
 
 import { RegisterCategoryHandler } from "./modules/budgets/application/use-cases/register-category/register-category.handler.ts";
 import { RegisterExpenseHandler } from "./modules/budgets/application/use-cases/register-expense/register-expense.handler.ts";
+import { RegisterMonthBudgetHandler } from "./modules/budgets/application/use-cases/register-month-budget/register-month-budget.handler.ts";
 import { InMemoryBudgetRepositoryAdapter } from "./modules/budgets/infrastructure/adapters/output/in-memory-budget.repository.ts";
 import { InMemoryMonthBudgetRepositoryAdapter } from "./modules/budgets/infrastructure/adapters/output/in-memory-month-budget.repository.ts";
 
@@ -27,6 +28,7 @@ const registerExpenseHandler = new RegisterExpenseHandler(
   monthStorage,
   storage,
 );
+const registerMonthBudgetHandler = new RegisterMonthBudgetHandler(monthStorage);
 
 monthStorage.printCategoryState();
 // storage.printCategoryState();
@@ -38,12 +40,18 @@ monthStorage.printCategoryState();
 // });
 // storage.printCategoryState();
 
-await registerExpenseHandler.execute({
-  value: 3000,
-  categoryId: "1",
-  budgetId: "1",
-  date: new Date("2026-12-01T09:00:00.000Z"),
-});
+// await registerExpenseHandler.execute({
+//   value: 3000,
+//   categoryId: "1",
+//   budgetId: "1",
+//   date: new Date("2026-12-01T09:00:00.000Z"),
+// });
 
+registerMonthBudgetHandler.execute({
+  budgetValue: 5000,
+  date: new Date("2026-12-01T06:00:00.000Z"),
+  budgetId: "1",
+});
+console.log("------------------");
 // storage.printCategoryState();
 monthStorage.printCategoryState();

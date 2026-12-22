@@ -10,7 +10,15 @@ export class InMemoryMonthBudgetRepositoryAdapter extends MonthBudgetRepositoryP
     super();
     // const budget = new Budget("1", "name", "desc");
     const expense = new Expense("1", "1", 2000, new Date());
-    this.aggregates = [new MonthBudgetAggregate("1", [expense], new Date())];
+    this.aggregates = [
+      new MonthBudgetAggregate({
+        monthBudgetId: "1",
+        budgetId: "1",
+        expenses: [expense],
+        date: new Date(),
+        budgetValue: 4000,
+      }),
+    ];
   }
 
   async findByIdAndDate(
@@ -34,7 +42,11 @@ export class InMemoryMonthBudgetRepositoryAdapter extends MonthBudgetRepositoryP
         monthBudget.date.getFullYear() == a.date.getFullYear() &&
         monthBudget.date.getMonth() == a.date.getMonth(),
     );
-    this.aggregates[idx] = monthBudget;
+    if (idx == -1) {
+      this.aggregates.push(monthBudget);
+    } else {
+      this.aggregates[idx] = monthBudget;
+    }
   }
 
   printCategoryState() {

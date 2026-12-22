@@ -1,17 +1,54 @@
 import { Expense } from "../entities/expense.ts";
 
+export interface MonthBudgetAggregateProps {
+  monthBudgetId: string;
+  budgetId: string;
+  expenses: Expense[];
+  date: Date;
+  budgetValue: number;
+}
+
 export class MonthBudgetAggregate {
+  monthBudgetId: string;
   budgetId: string;
   date: Date;
+  budgetValue: number;
   private expenses: Expense[];
 
-  constructor(budgetId: string, expenses: Expense[], date: Date) {
+  constructor({
+    monthBudgetId,
+    budgetId,
+    expenses,
+    date,
+    budgetValue,
+  }: MonthBudgetAggregateProps) {
+    this.monthBudgetId = monthBudgetId;
     this.budgetId = budgetId;
     this.expenses = expenses;
     this.date = date;
+    this.budgetValue = budgetValue;
   }
 
-  //Should it receive the input or the entity?
+  static create({
+    date,
+    budgetValue,
+    budgetId,
+    expenses,
+  }: {
+    budgetId: string;
+    date: Date;
+    budgetValue: number;
+    expenses: Expense[];
+  }): MonthBudgetAggregate {
+    return new MonthBudgetAggregate({
+      monthBudgetId: crypto.randomUUID(),
+      budgetId,
+      date,
+      budgetValue,
+      expenses,
+    });
+  }
+
   public registerExpense({
     value,
     categoryId,
