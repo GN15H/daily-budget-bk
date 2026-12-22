@@ -1,6 +1,6 @@
-import type { MonthBudgetAggregate } from "../../../domain/aggregates/month-budget.aggregate.ts";
+import type { BudgetAggregate } from "../../../domain/aggregates/budget.aggregate.ts";
 
 export abstract class BudgetRepositoryPort {
-  abstract findById(id: string): Promise<MonthBudgetAggregate | null>;
-  abstract save(budget: MonthBudgetAggregate): Promise<void>;
+  abstract findById(id: string): Promise<BudgetAggregate | null>;
+  abstract save(budget: BudgetAggregate): Promise<void>;
 }

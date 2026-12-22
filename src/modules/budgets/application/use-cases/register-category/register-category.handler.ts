@@ -1,4 +1,4 @@
-import { RegisterCategoryPort } from "../../ports/input/register-cateogry.port.ts";
+import { RegisterCategoryPort } from "../../ports/input/register-category.port.ts";
 import type { BudgetRepositoryPort } from "../../ports/output/budget-repository.port.ts";
 import type { RegisterCategoryInput } from "./register-category.input.ts";
 

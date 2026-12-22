@@ -1,38 +1,42 @@
 import { BudgetRepositoryPort } from "../../../application/ports/output/budget-repository.port.ts";
-import { MonthBudgetAggregate } from "../../../domain/aggregates/month-budget.aggregate.ts";
-import { Budget } from "../../../domain/entities/budget.ts";
+import { BudgetAggregate } from "../../../domain/aggregates/budget.aggregate.ts";
 import { Category } from "../../../domain/entities/category.ts";
 
 export class InMemoryBudgetRepositoryAdapter extends BudgetRepositoryPort {
-  private aggregates: MonthBudgetAggregate[];
+  private aggregates: BudgetAggregate[];
 
   constructor() {
     super();
-    const budget = new Budget("1", "budgetsote", "descri");
-    const category = new Category("1", budget.id, "cate", "descricate");
+    const category = new Category("1", "1", "cate", "desc");
+    const category2 = new Category("2", "1", "cate", "desc");
     this.aggregates = [
-      new MonthBudgetAggregate(budget, [category], [], new Date()),
+      new BudgetAggregate({
+        budgetId: "1",
+        name: "name",
+        categories: [category, category2],
+        description: "desc",
+      }),
     ];
   }
 
-  findById(id: string): Promise<MonthBudgetAggregate | null> {
-    const budget = this.aggregates.find((a) => a.budget.id == id);
-    return new Promise((resolve) => {
-      resolve(budget ?? null);
-    });
+  async findById(id: string): Promise<BudgetAggregate | null> {
+    const budget = this.aggregates.find((a) => a.budgetId == id);
+    return budget ?? null;
   }
 
-  save(budget: MonthBudgetAggregate): Promise<void> {
+  async save(budget: BudgetAggregate): Promise<void> {
     const budgetToUpdate = this.aggregates.findIndex(
-      (a) => a.budget.id == budget.budget.id,
+      (a) => a.budgetId == budget.budgetId,
     );
-    this.aggregates[budgetToUpdate] = budget;
-    return new Promise((resolve) => {
-      resolve();
-    });
+    if (budgetToUpdate == -1) this.aggregates.push(budget);
+    else this.aggregates[budgetToUpdate] = budget;
   }
 
-  printState() {
+  printCategoryState() {
     this.aggregates.forEach((a) => console.log(a));
   }
+
+  // printExpensesState() {
+  //   this.aggregates.forEach((a) => console.log(a));
+  // }
 }

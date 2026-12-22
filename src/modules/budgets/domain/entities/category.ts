@@ -1,5 +1,3 @@
-import type { RegisterCategoryInput } from "../../application/use-cases/register-category/register-category.input.ts";
-
 export class Category {
   public readonly id: string;
   public readonly budgetId: string;
@@ -13,12 +11,15 @@ export class Category {
     this.description = description;
   }
 
-  static fromRegisterCategoryInput(input: RegisterCategoryInput): Category {
-    return new Category(
-      crypto.randomUUID(),
-      input.budgetId,
-      input.name,
-      input.description,
-    );
+  static create({
+    budgetId,
+    name,
+    description,
+  }: {
+    budgetId: string;
+    name: string;
+    description: string;
+  }): Category {
+    return new Category(crypto.randomUUID(), budgetId, name, description);
   }
 }
