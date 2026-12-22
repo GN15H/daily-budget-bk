@@ -1,8 +1,9 @@
+import type { RegisterCategoryInput } from "../../application/use-cases/register-category/register-category.input.ts";
 import type { Budget } from "../entities/budget.ts";
-import type { Category } from "../entities/category.ts";
+import { Category } from "../entities/category.ts";
 import type { Expense } from "../entities/record.ts";
 
-export class BudgetAggregate {
+export class MonthBudgetAggregate {
   budget: Budget;
   categories: Category[];
   expenses: Expense[];
@@ -25,6 +26,10 @@ export class BudgetAggregate {
   }
 
   public registerExpense(expense: Expense): void {
+    if (expense.date.getMonth() != this.date.getMonth()) {
+      throw new Error("Expense not belonging to working month");
+    }
+
     if (!this.categoryExistsById(expense.categoryId)) {
       throw new Error("Category does not belong to budget");
     }
@@ -39,16 +44,14 @@ export class BudgetAggregate {
     this.expenses.push(expense);
   }
 
-  public registerCategory(category: Category): void {
-    const categoryExists = this.categories.some(
-      (c) => c.id == category.id || c.name == category.name,
-    );
+  public registerCategory(category: RegisterCategoryInput): void {
+    const categoryExists = this.categories.some((c) => c.name == category.name);
 
     if (categoryExists) {
       throw new Error("Category already exists");
     }
 
-    this.categories.push(category);
+    this.categories.push(Category.fromRegisterCategoryInput(category));
   }
 
   public updateCategory(category: Category): void {
