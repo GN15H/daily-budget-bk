@@ -25,7 +25,7 @@ export class BudgetAggregate {
     this.categories = categories;
   }
 
-  public registerCategory({
+  public addCategory({
     name,
     description,
   }: {
@@ -35,7 +35,7 @@ export class BudgetAggregate {
     const categoryExists = this.categories.some((c) => c.name == name);
 
     if (categoryExists) {
-      throw new Error("Category already exists");
+      throw new Error("Category with same name already exists");
     }
 
     this.categories.push(
@@ -48,12 +48,12 @@ export class BudgetAggregate {
   }
 
   public updateCategory(category: Category): void {
-    const categoryExists = this.categories.some(
-      (c) => c.name == category.name || c.id == category.id,
+    const sameNameCategory = this.categories.some(
+      (c) => c.name == category.name,
     );
 
-    if (categoryExists) {
-      throw new Error("Category already exists");
+    if (sameNameCategory) {
+      throw new Error("Category with same name already exists");
     }
 
     const categoryToUpdateIdx = this.categories.findIndex(

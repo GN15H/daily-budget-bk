@@ -20,7 +20,7 @@ export class RegisterCategoryHandler extends RegisterCategoryPort {
       throw new Error("Budget does not exist");
     }
 
-    budget.registerCategory(registerCategoryInput);
+    budget.addCategory(registerCategoryInput);
 
     await this.budgetRepository.save(budget);
   }
