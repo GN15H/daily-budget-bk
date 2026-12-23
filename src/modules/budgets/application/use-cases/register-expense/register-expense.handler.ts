@@ -1,19 +1,24 @@
+import { Expense } from "../../../domain/entities/expense.ts";
 import { RegisterExpensePort } from "../../ports/input/register-expense.port.ts";
 import type { BudgetRepositoryPort } from "../../ports/output/budget-repository.port.ts";
+import type { ExpenseRepositoryPort } from "../../ports/output/expense-repository.port.ts";
 import type { MonthBudgetRepositoryPort } from "../../ports/output/month-budget-repository.port.ts";
 import type { RegisterExpenseInput } from "./register-expense.input.ts";
 
 export class RegisterExpenseHandler extends RegisterExpensePort {
-  protected monthBudgetRepository: MonthBudgetRepositoryPort;
-  protected budgetRepository: BudgetRepositoryPort;
+  private monthBudgetRepository: MonthBudgetRepositoryPort;
+  private budgetRepository: BudgetRepositoryPort;
+  private expenseRepository: ExpenseRepositoryPort;
 
   constructor(
     monthBudgetRepository: MonthBudgetRepositoryPort,
     budgetRepository: BudgetRepositoryPort,
+    expenseRepository: ExpenseRepositoryPort,
   ) {
     super();
     this.monthBudgetRepository = monthBudgetRepository;
     this.budgetRepository = budgetRepository;
+    this.expenseRepository = expenseRepository;
   }
 
   async execute(registerExpenseInput: RegisterExpenseInput): Promise<void> {
@@ -22,7 +27,7 @@ export class RegisterExpenseHandler extends RegisterExpensePort {
       registerExpenseInput.date,
     );
     if (monthBudget == null) {
-      throw new Error("Budget does not exist");
+      throw new Error("Month budget not defined yet");
     }
 
     const budget = await this.budgetRepository.findById(
@@ -37,12 +42,11 @@ export class RegisterExpenseHandler extends RegisterExpensePort {
       throw new Error("Category does not exist");
     }
 
-    monthBudget.registerExpense({
+    await this.expenseRepository.registerExpense(Expense.create({
       value: registerExpenseInput.value,
       categoryId: registerExpenseInput.categoryId,
       date: registerExpenseInput.date,
-    });
-
-    await this.monthBudgetRepository.save(monthBudget);
+      tag: registerExpenseInput.tag
+    }))
   }
 }

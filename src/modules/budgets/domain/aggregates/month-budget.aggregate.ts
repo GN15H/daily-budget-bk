@@ -1,9 +1,8 @@
 import { Expense } from "../entities/expense.ts";
 
 export interface MonthBudgetAggregateProps {
-  monthBudgetId: string;
+  id: string;
   budgetId: string;
-  expenses: Expense[];
   date: Date;
   budgetValue: number;
 }
@@ -16,7 +15,7 @@ export class MonthBudgetAggregate {
   private expenses: Expense[];
 
   constructor({
-    monthBudgetId,
+    id: monthBudgetId,
     budgetId,
     expenses,
     date,
@@ -41,7 +40,7 @@ export class MonthBudgetAggregate {
     expenses: Expense[];
   }): MonthBudgetAggregate {
     return new MonthBudgetAggregate({
-      monthBudgetId: crypto.randomUUID(),
+      id: crypto.randomUUID(),
       budgetId,
       date,
       budgetValue,

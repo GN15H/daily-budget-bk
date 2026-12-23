@@ -12,7 +12,7 @@ export class InMemoryMonthBudgetRepositoryAdapter extends MonthBudgetRepositoryP
     const expense = new Expense("1", "1", 2000, new Date());
     this.aggregates = [
       new MonthBudgetAggregate({
-        monthBudgetId: "1",
+        id: "1",
         budgetId: "1",
         expenses: [expense],
         date: new Date(),
