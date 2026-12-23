@@ -35,7 +35,21 @@ export class InMemoryMonthBudgetRepositoryAdapter extends MonthBudgetRepositoryP
     return monthBudget ?? null;
   }
 
-  async save(monthBudget: MonthBudgetAggregate): Promise<void> {
+  async update(monthBudget: MonthBudgetAggregate): Promise<void> {
+    const idx = this.aggregates.findIndex(
+      (a) =>
+        a.budgetId == monthBudget.budgetId &&
+        monthBudget.date.getFullYear() == a.date.getFullYear() &&
+        monthBudget.date.getMonth() == a.date.getMonth(),
+    );
+    if (idx == -1) {
+      throw new Error("Budget does not exist");
+    } else {
+      this.aggregates[idx] = monthBudget;
+    }
+  }
+
+  async create(monthBudget: MonthBudgetAggregate): Promise<void> {
     const idx = this.aggregates.findIndex(
       (a) =>
         a.budgetId == monthBudget.budgetId &&
@@ -45,7 +59,7 @@ export class InMemoryMonthBudgetRepositoryAdapter extends MonthBudgetRepositoryP
     if (idx == -1) {
       this.aggregates.push(monthBudget);
     } else {
-      this.aggregates[idx] = monthBudget;
+      throw new Error("Month budget already exists");
     }
   }
 

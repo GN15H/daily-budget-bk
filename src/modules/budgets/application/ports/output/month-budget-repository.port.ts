@@ -5,5 +5,6 @@ export abstract class MonthBudgetRepositoryPort {
     id: string,
     date: Date,
   ): Promise<MonthBudgetAggregate | null>;
-  abstract save(monthBudget: MonthBudgetAggregate): Promise<void>;
+  abstract update(monthBudget: MonthBudgetAggregate): Promise<void>;
+  abstract create(monthBudget: MonthBudgetAggregate): Promise<void>;
 }
