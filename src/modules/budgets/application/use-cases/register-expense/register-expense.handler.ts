@@ -34,19 +34,22 @@ export class RegisterExpenseHandler extends RegisterExpensePort {
       registerExpenseInput.budgetId,
     );
 
-    const relatedCategory = budget
-      ?.getCategories()
-      .find((c) => c.id == registerExpenseInput.categoryId);
+    const relatedCategory =
+      budget
+        ?.getCategories()
+        .find((c) => c.id == registerExpenseInput.categoryId) ?? null;
 
     if (relatedCategory == null) {
       throw new Error("Category does not exist");
     }
 
-    await this.expenseRepository.registerExpense(Expense.create({
-      value: registerExpenseInput.value,
-      categoryId: registerExpenseInput.categoryId,
-      date: registerExpenseInput.date,
-      tag: registerExpenseInput.tag
-    }))
+    await this.expenseRepository.registerExpense(
+      Expense.create({
+        value: registerExpenseInput.value,
+        categoryId: registerExpenseInput.categoryId,
+        date: registerExpenseInput.date,
+        tag: registerExpenseInput.tag,
+      }),
+    );
   }
 }

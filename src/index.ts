@@ -18,19 +18,22 @@ import { RegisterCategoryHandler } from "./modules/budgets/application/use-cases
 import { RegisterExpenseHandler } from "./modules/budgets/application/use-cases/register-expense/register-expense.handler.ts";
 import { RegisterMonthBudgetHandler } from "./modules/budgets/application/use-cases/register-month-budget/register-month-budget.handler.ts";
 import { InMemoryBudgetRepositoryAdapter } from "./modules/budgets/infrastructure/adapters/output/in-memory-budget.repository.ts";
+import { InMemoryExpenseRepositoryAdapter } from "./modules/budgets/infrastructure/adapters/output/in-memory-expense.repository.ts";
 import { InMemoryMonthBudgetRepositoryAdapter } from "./modules/budgets/infrastructure/adapters/output/in-memory-month-budget.repository.ts";
 
 //
 const storage = new InMemoryBudgetRepositoryAdapter();
 const monthStorage = new InMemoryMonthBudgetRepositoryAdapter();
+const expenseStorage = new InMemoryExpenseRepositoryAdapter();
 const registerCategoryHandler = new RegisterCategoryHandler(storage);
 const registerExpenseHandler = new RegisterExpenseHandler(
   monthStorage,
   storage,
+  expenseStorage,
 );
 const registerMonthBudgetHandler = new RegisterMonthBudgetHandler(monthStorage);
 
-monthStorage.printCategoryState();
+// monthStorage.printCategoryState();
 // storage.printCategoryState();
 //
 // await registerCategoryHandler.execute({
@@ -40,18 +43,21 @@ monthStorage.printCategoryState();
 // });
 // storage.printCategoryState();
 
-// await registerExpenseHandler.execute({
-//   value: 3000,
-//   categoryId: "1",
+await registerExpenseHandler.execute({
+  value: 3000,
+  categoryId: "3",
+  budgetId: "1",
+  date: new Date("2026-12-01T09:00:00.000Z"),
+  tag: "jiji",
+});
+
+// registerMonthBudgetHandler.execute({
+//   budgetValue: 5000,
+//   date: new Date("2026-12-01T06:00:00.000Z"),
 //   budgetId: "1",
-//   date: new Date("2026-12-01T09:00:00.000Z"),
 // });
 
-registerMonthBudgetHandler.execute({
-  budgetValue: 5000,
-  date: new Date("2026-12-01T06:00:00.000Z"),
-  budgetId: "1",
-});
 console.log("------------------");
 // storage.printCategoryState();
-monthStorage.printCategoryState();
+// monthStorage.printCategoryState();
+expenseStorage.printState();
