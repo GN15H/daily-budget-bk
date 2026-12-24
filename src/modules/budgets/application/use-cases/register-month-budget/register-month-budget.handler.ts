@@ -12,12 +12,11 @@ export class RegisterMonthBudgetHandler extends RegisterMonthBudgetPort {
   }
 
   async execute(registerMonthBudget: RegisterMonthBudgetInput): Promise<void> {
-    await this.monthBudgetRepository.save(
+    await this.monthBudgetRepository.create(
       MonthBudgetAggregate.create({
         budgetId: "1",
         budgetValue: registerMonthBudget.budgetValue,
         date: registerMonthBudget.date,
-        expenses: [],
       }),
     );
   }

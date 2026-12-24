@@ -47,20 +47,31 @@ export class BudgetAggregate {
     );
   }
 
-  public updateCategory(category: Category): void {
-    const sameNameCategory = this.categories.some(
-      (c) => c.name == category.name,
-    );
+  public updateCategory({
+    id,
+    budgetId,
+    name,
+    description,
+  }: {
+    id: string;
+    budgetId: string;
+    name: string;
+    description: string;
+  }): void {
+    const sameNameCategory = this.categories.some((c) => c.name == name);
 
     if (sameNameCategory) {
       throw new Error("Category with same name already exists");
     }
 
-    const categoryToUpdateIdx = this.categories.findIndex(
-      (c) => c.id == category.id,
-    );
+    const categoryToUpdateIdx = this.categories.findIndex((c) => c.id == id);
 
-    this.categories[categoryToUpdateIdx] = category;
+    this.categories[categoryToUpdateIdx] = new Category({
+      id: id,
+      budgetId: budgetId,
+      name: name,
+      description: description,
+    });
   }
 
   getCategories(): readonly Category[] {

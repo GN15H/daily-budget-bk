@@ -1,10 +1,16 @@
+export interface CategoryProps {
+  id: string;
+  budgetId: string;
+  name: string;
+  description: string;
+}
 export class Category {
   public readonly id: string;
   public readonly budgetId: string;
   public name: string;
   public description: string;
 
-  constructor(id: string, budgetId: string, name: string, description: string) {
+  constructor({ id, budgetId, name, description }: CategoryProps) {
     this.id = id;
     this.budgetId = budgetId;
     this.name = name;
@@ -20,6 +26,11 @@ export class Category {
     name: string;
     description: string;
   }): Category {
-    return new Category(crypto.randomUUID(), budgetId, name, description);
+    return new Category({
+      id: crypto.randomUUID(),
+      budgetId: budgetId,
+      name: name,
+      description: description,
+    });
   }
 }

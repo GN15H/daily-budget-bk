@@ -1,5 +1,3 @@
-import { Expense } from "../entities/expense.ts";
-
 export interface MonthBudgetAggregateProps {
   id: string;
   budgetId: string;
@@ -12,18 +10,15 @@ export class MonthBudgetAggregate {
   budgetId: string;
   date: Date;
   budgetValue: number;
-  private expenses: Expense[];
 
   constructor({
     id: monthBudgetId,
     budgetId,
-    expenses,
     date,
     budgetValue,
   }: MonthBudgetAggregateProps) {
     this.monthBudgetId = monthBudgetId;
     this.budgetId = budgetId;
-    this.expenses = expenses;
     this.date = date;
     this.budgetValue = budgetValue;
   }
@@ -32,60 +27,16 @@ export class MonthBudgetAggregate {
     date,
     budgetValue,
     budgetId,
-    expenses,
   }: {
     budgetId: string;
     date: Date;
     budgetValue: number;
-    expenses: Expense[];
   }): MonthBudgetAggregate {
     return new MonthBudgetAggregate({
       id: crypto.randomUUID(),
       budgetId,
       date,
       budgetValue,
-      expenses,
     });
-  }
-
-  public registerExpense({
-    value,
-    categoryId,
-    date,
-  }: {
-    value: number;
-    categoryId: string;
-    date: Date;
-  }): void {
-    if (date > new Date()) {
-      throw new Error("Not valid future date");
-    }
-
-    if (
-      date.getFullYear() &&
-      this.date.getFullYear() &&
-      date.getMonth() != this.date.getMonth()
-    ) {
-      throw new Error("Expense not belonging to working month");
-    }
-
-    const expenseExists = this.expenses.some(
-      (e) => e.date.getTime() === date.getTime() && e.categoryId === categoryId,
-    );
-    if (expenseExists) {
-      throw new Error("An expense with that date and category already exists");
-    }
-
-    this.expenses.push(
-      Expense.create({
-        value,
-        date,
-        categoryId,
-      }),
-    );
-  }
-
-  public getExpenses(): readonly Expense[] {
-    return this.expenses;
   }
 }
