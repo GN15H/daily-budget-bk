@@ -1,7 +1,7 @@
 import { MonthBudgetRepositoryPort } from "../../../application/ports/output/month-budget-repository.port.ts";
+import { ExpenseAggregate } from "../../../domain/aggregates/expense.aggregate.ts";
 import { MonthBudgetAggregate } from "../../../domain/aggregates/month-budget.aggregate.ts";
 // import { Budget } from "../../../domain/entities/budget.ts";
-import { Expense } from "../../../domain/entities/expense.ts";
 
 export class InMemoryMonthBudgetRepositoryAdapter extends MonthBudgetRepositoryPort {
   private aggregates: MonthBudgetAggregate[];
@@ -9,12 +9,17 @@ export class InMemoryMonthBudgetRepositoryAdapter extends MonthBudgetRepositoryP
   constructor() {
     super();
     // const budget = new Budget("1", "name", "desc");
-    const expense = new Expense("1", "1", 2000, new Date());
+    const expense = new ExpenseAggregate({
+      id: "1",
+      categoryId: "1",
+      tag: "tag",
+      value: 2000,
+      date: new Date(),
+    });
     this.aggregates = [
       new MonthBudgetAggregate({
         id: "1",
         budgetId: "1",
-        expenses: [expense],
         date: new Date(),
         budgetValue: 4000,
       }),

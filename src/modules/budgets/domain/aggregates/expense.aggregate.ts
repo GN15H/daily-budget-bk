@@ -1,4 +1,4 @@
-export interface ExpenseProps {
+export interface ExpenseAggregateProps {
   id: string;
   categoryId: string;
   tag: string;
@@ -6,14 +6,14 @@ export interface ExpenseProps {
   date: Date;
 }
 
-export class Expense {
+export class ExpenseAggregate {
   public readonly id: string;
   public readonly categoryId: string;
   tag: string;
   value: number;
   date: Date;
 
-  constructor({ id, categoryId, tag, value, date }: ExpenseProps) {
+  constructor({ id, categoryId, tag, value, date }: ExpenseAggregateProps) {
     this.id = id;
     this.tag = tag;
     this.categoryId = categoryId;
@@ -31,7 +31,13 @@ export class Expense {
     date: Date;
     categoryId: string;
     tag: string;
-  }): Expense {
-    return new Expense({ id: crypto.randomUUID(), categoryId: categoryId, value: value, date: date, tag: tag });
+  }): ExpenseAggregate {
+    return new ExpenseAggregate({
+      id: crypto.randomUUID(),
+      categoryId: categoryId,
+      value: value,
+      date: date,
+      tag: tag,
+    });
   }
 }

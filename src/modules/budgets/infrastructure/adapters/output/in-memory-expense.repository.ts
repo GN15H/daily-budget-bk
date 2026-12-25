@@ -1,17 +1,17 @@
 import { ExpenseRepositoryPort } from "../../../application/ports/output/expense-repository.port.ts";
-import type { Expense } from "../../../domain/entities/expense.ts";
+import type { ExpenseAggregate } from "../../../domain/aggregates/expense.aggregate.ts";
 
 export class InMemoryExpenseRepositoryAdapter extends ExpenseRepositoryPort {
-  private expenses: Expense[];
+  private expenses: ExpenseAggregate[];
 
   constructor() {
     super();
     this.expenses = [];
   }
-  async registerExpense(expense: Expense): Promise<void> {
+  async registerExpense(expense: ExpenseAggregate): Promise<void> {
     this.expenses.push(expense);
   }
-  async updateExpense(expense: Expense): Promise<void> {
+  async updateExpense(expense: ExpenseAggregate): Promise<void> {
     const expenseToUpdateIdx = this.expenses.findIndex(
       (e) => e.id == expense.id,
     );

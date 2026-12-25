@@ -1,4 +1,4 @@
-import { Expense } from "../../../domain/entities/expense.ts";
+import { ExpenseAggregate } from "../../../domain/aggregates/expense.aggregate.ts";
 import { UpdateExpensePort } from "../../ports/input/update-expense.port.ts";
 import type { BudgetRepositoryPort } from "../../ports/output/budget-repository.port.ts";
 import type { ExpenseRepositoryPort } from "../../ports/output/expense-repository.port.ts";
@@ -44,7 +44,7 @@ export class RegisterExpenseHandler extends UpdateExpensePort {
     }
 
     await this.expenseRepository.updateExpense(
-      new Expense({
+      new ExpenseAggregate({
         id: updateExpenseInput.id,
         value: updateExpenseInput.value,
         categoryId: updateExpenseInput.categoryId,

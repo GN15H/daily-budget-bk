@@ -1,7 +1,7 @@
-import type { Expense } from "../../../domain/entities/expense.ts";
+import type { ExpenseAggregate } from "../../../domain/aggregates/expense.aggregate.ts";
 
 export abstract class ExpenseRepositoryPort {
-  abstract registerExpense(expense: Expense): Promise<void>;
+  abstract registerExpense(expense: ExpenseAggregate): Promise<void>;
   abstract deleteExpense(epxenseId: string): Promise<void>;
-  abstract updateExpense(expense: Expense): Promise<void>;
+  abstract updateExpense(expense: ExpenseAggregate): Promise<void>;
 }
