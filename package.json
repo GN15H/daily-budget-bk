@@ -21,6 +21,7 @@
     "lint": "eslint src --ext .ts",
     "test:unit": "vitest run --project unit",
     "test:int": "vitest run --project integration",
+    "test": "vitest run --project unit",
     "prepare": "husky"
   },
   "keywords": [],
