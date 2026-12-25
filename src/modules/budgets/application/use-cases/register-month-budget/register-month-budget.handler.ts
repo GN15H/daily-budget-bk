@@ -12,7 +12,7 @@ export class RegisterMonthBudgetHandler extends RegisterMonthBudgetPort {
   }
 
   async execute(registerMonthBudget: RegisterMonthBudgetInput): Promise<void> {
-    await this.monthBudgetRepository.create(
+    await this.monthBudgetRepository.add(
       MonthBudgetAggregate.create({
         budgetId: registerMonthBudget.budgetId,
         budgetValue: registerMonthBudget.budgetValue,

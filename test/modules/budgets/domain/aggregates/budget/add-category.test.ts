@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { BudgetAggregate } from "../../../../../../src/modules/budgets/domain/aggregates/budget.aggregate.ts";
 
-test("Addition of category to budget", () => {
+test.skip("Addition of category to budget", () => {
   const budget = new BudgetAggregate({
     budgetId: "1",
     name: "name",

@@ -29,7 +29,7 @@ export class InMemoryMonthBudgetRepositoryAdapter extends MonthBudgetRepositoryP
 
   async findById(id: string): Promise<MonthBudgetAggregate | null> {
     const monthBudget = this.aggregates.find((a) => {
-      return a.monthBudgetId == id;
+      return a.id == id;
     });
     return monthBudget ?? null;
   }
@@ -48,7 +48,7 @@ export class InMemoryMonthBudgetRepositoryAdapter extends MonthBudgetRepositoryP
     }
   }
 
-  async create(monthBudget: MonthBudgetAggregate): Promise<void> {
+  async add(monthBudget: MonthBudgetAggregate): Promise<void> {
     const idx = this.aggregates.findIndex(
       (a) =>
         a.budgetId == monthBudget.budgetId &&

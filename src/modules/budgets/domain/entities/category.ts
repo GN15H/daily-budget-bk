@@ -26,6 +26,13 @@ export class Category {
     name: string;
     description: string;
   }): Category {
+    if (name.length == 0) {
+      throw new Error("Category name must not be empty");
+    }
+    if (budgetId.length == 0) {
+      throw new Error("Category budget id must not be empty");
+    }
+
     return new Category({
       id: crypto.randomUUID(),
       budgetId: budgetId,

@@ -1,7 +1,4 @@
-import {
-  ExpenseRepositoryPort,
-  type CreateExpenseCommand,
-} from "../../../application/ports/output/expense-repository.port.ts";
+import { ExpenseRepositoryPort } from "../../../application/ports/output/expense-repository.port.ts";
 import { ExpenseAggregate } from "../../../domain/aggregates/expense.aggregate.ts";
 
 export class InMemoryExpenseRepositoryAdapter extends ExpenseRepositoryPort {
@@ -11,19 +8,11 @@ export class InMemoryExpenseRepositoryAdapter extends ExpenseRepositoryPort {
     super();
     this.expenses = [];
   }
-  async registerExpense(expense: CreateExpenseCommand): Promise<void> {
-    this.expenses.push(
-      new ExpenseAggregate({
-        id: expense.id,
-        monthBudgetId: expense.monthBudgetId,
-        tag: expense.tag,
-        value: expense.value,
-        date: expense.date,
-        categoryId: expense.categoryId,
-      }),
-    );
+  async add(expense: ExpenseAggregate): Promise<void> {
+    this.expenses.push(expense);
   }
-  async updateExpense(expense: ExpenseAggregate): Promise<void> {
+
+  async update(expense: ExpenseAggregate): Promise<void> {
     const expenseToUpdateIdx = this.expenses.findIndex(
       (e) => e.id == expense.id,
     );
@@ -33,7 +22,11 @@ export class InMemoryExpenseRepositoryAdapter extends ExpenseRepositoryPort {
     this.expenses[expenseToUpdateIdx] = expense;
   }
 
-  async deleteExpense(expenseId: string): Promise<void> {
+  async findById(expenseId: string): Promise<ExpenseAggregate | null> {
+    return this.expenses.find((e) => e.id == expenseId) ?? null;
+  }
+
+  async delete(expenseId: string): Promise<void> {
     const expenseToUpdateIdx = this.expenses.findIndex(
       (e) => e.id == expenseId,
     );

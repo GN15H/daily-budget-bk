@@ -3,5 +3,5 @@ import type { MonthBudgetAggregate } from "../../../domain/aggregates/month-budg
 export abstract class MonthBudgetRepositoryPort {
   abstract findById(id: string): Promise<MonthBudgetAggregate | null>;
   abstract update(monthBudget: MonthBudgetAggregate): Promise<void>;
-  abstract create(monthBudget: MonthBudgetAggregate): Promise<void>;
+  abstract add(monthBudget: MonthBudgetAggregate): Promise<void>;
 }

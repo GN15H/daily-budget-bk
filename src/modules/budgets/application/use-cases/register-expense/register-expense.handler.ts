@@ -1,3 +1,4 @@
+import { ExpenseAggregate } from "../../../domain/aggregates/expense.aggregate.ts";
 import { RegisterExpensePort } from "../../ports/input/register-expense.port.ts";
 import type { BudgetRepositoryPort } from "../../ports/output/budget-repository.port.ts";
 import type { ExpenseRepositoryPort } from "../../ports/output/expense-repository.port.ts";
@@ -37,14 +38,14 @@ export class RegisterExpenseHandler extends RegisterExpensePort {
       throw new Error("Category does not exist");
     }
 
-    await this.expenseRepository.registerExpense({
-      id: crypto.randomUUID(),
-      budgetId: input.budgetId,
-      monthBudgetId: input.monthBudgetId,
-      categoryId: input.categoryId,
-      tag: input.tag,
-      value: input.value,
-      date: input.date,
-    });
+    await this.expenseRepository.add(
+      ExpenseAggregate.create({
+        categoryId: input.categoryId,
+        monthBudgetId: monthBudget.id,
+        value: input.value,
+        tag: input.tag,
+        date: input.date,
+      }),
+    );
   }
 }

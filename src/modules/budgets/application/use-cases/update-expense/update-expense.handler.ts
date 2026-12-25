@@ -20,31 +20,39 @@ export class UpdateExpenseHandler extends UpdateExpensePort {
     this.expenseRepository = expenseRepository;
   }
 
-  async execute(updateExpenseInput: UpdateExpenseInput): Promise<void> {
+  async execute(input: UpdateExpenseInput): Promise<void> {
+    const expenseToUpdate = await this.expenseRepository.findById(input.id);
+
+    if (expenseToUpdate == null) {
+      throw new Error("Expense to update does not exist");
+    }
+
     const monthBudget = await this.monthBudgetRepository.findById(
-      updateExpenseInput.monthBudgetId,
+      input.monthBudgetId,
     );
     if (monthBudget == null) {
       throw new Error("Month budget not defined yet");
     }
 
-    const budget = await this.budgetRepository.findById(
-      updateExpenseInput.budgetId,
-    );
+    const budget = await this.budgetRepository.findById(input.budgetId);
+
+    if (expenseToUpdate.monthBudgetId != monthBudget.id) {
+      throw new Error("Expense does not belong to month budget");
+    }
 
     const relatedCategory =
-      budget
-        ?.getCategories()
-        .find((c) => c.id == updateExpenseInput.categoryId) ?? null;
+      budget?.getCategories().find((c) => c.id == input.categoryId) ?? null;
 
     if (relatedCategory == null) {
       throw new Error("Category does not exist");
     }
 
-    await this.expenseRepository.updateExpense({
-      id: updateExpenseInput.id,
-      tag: updateExpenseInput.tag,
-      value: updateExpenseInput.value,
+    expenseToUpdate.update({
+      tag: input.tag,
+      value: input.value,
+      categoryId: input.categoryId,
     });
+
+    await this.expenseRepository.update(expenseToUpdate);
   }
 }

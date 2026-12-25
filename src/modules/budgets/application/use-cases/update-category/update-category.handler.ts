@@ -26,6 +26,6 @@ export class UpdateCategoryHandler extends UpdateCategoryPort {
       description: updateCategoryInput.description,
     });
 
-    await this.budgetRepository.save(budget);
+    await this.budgetRepository.update(budget);
   }
 }

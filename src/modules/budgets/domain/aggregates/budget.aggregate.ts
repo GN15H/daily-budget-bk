@@ -32,6 +32,9 @@ export class BudgetAggregate {
     name: string;
     description: string;
   }): Category {
+    if (name.length == 0) {
+      throw new Error("Category name must not be empty");
+    }
     const categoryExists = this.categories.some((c) => c.name == name);
 
     if (categoryExists) {
@@ -56,6 +59,9 @@ export class BudgetAggregate {
     name: string;
     description: string;
   }): Category {
+    if (name.length == 0) {
+      throw new Error("Category name must not be empty");
+    }
     const sameNameCategory = this.categories.some(
       (c) => c.name === name && c.id !== id,
     );

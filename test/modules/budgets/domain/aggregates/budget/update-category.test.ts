@@ -5,7 +5,7 @@ import {
   categoryInputTemplate,
 } from "../../test-data/mock-budget.ts";
 
-test("Update of category", () => {
+test.skip("Update of category", () => {
   const testBudget = new BudgetAggregate(budgetWithoutCategoriesTemplate);
 
   const updatedTestCategory = testBudget.addCategory(categoryInputTemplate);

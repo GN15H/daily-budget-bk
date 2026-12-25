@@ -6,7 +6,7 @@ export interface MonthBudgetAggregateProps {
 }
 
 export class MonthBudgetAggregate {
-  monthBudgetId: string;
+  id: string;
   budgetId: string;
   date: Date;
   budgetValue: number;
@@ -17,7 +17,7 @@ export class MonthBudgetAggregate {
     date,
     budgetValue,
   }: MonthBudgetAggregateProps) {
-    this.monthBudgetId = monthBudgetId;
+    this.id = monthBudgetId;
     this.budgetId = budgetId;
     this.date = date;
     this.budgetValue = budgetValue;
@@ -32,11 +32,21 @@ export class MonthBudgetAggregate {
     date: Date;
     budgetValue: number;
   }): MonthBudgetAggregate {
+    if (budgetValue <= 0) {
+      throw new Error("Budget value must be positive");
+    }
     return new MonthBudgetAggregate({
       id: crypto.randomUUID(),
       budgetId,
       date,
       budgetValue,
     });
+  }
+
+  udpate(budgetValue: number) {
+    if (budgetValue <= 0) {
+      throw new Error("Budget value must be positive");
+    }
+    this.budgetValue = budgetValue;
   }
 }

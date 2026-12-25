@@ -5,7 +5,6 @@ export interface UpdateExpenseInputProps {
   monthBudgetId: string;
   tag: string;
   value: number;
-  date: Date;
 }
 
 export class UpdateExpenseInput {
@@ -15,7 +14,6 @@ export class UpdateExpenseInput {
   budgetId: string;
   tag: string;
   value: number;
-  date: Date;
 
   constructor({
     id,
@@ -23,7 +21,6 @@ export class UpdateExpenseInput {
     budgetId,
     tag,
     value,
-    date,
     monthBudgetId,
   }: UpdateExpenseInputProps) {
     this.id = id;
@@ -32,6 +29,5 @@ export class UpdateExpenseInput {
     this.monthBudgetId = monthBudgetId;
     this.tag = tag;
     this.value = value;
-    this.date = date;
   }
 }

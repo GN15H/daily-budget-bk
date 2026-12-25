@@ -34,19 +34,19 @@ export class InMemoryBudgetRepositoryAdapter extends BudgetRepositoryPort {
     return budget ?? null;
   }
 
-  async save(budget: BudgetAggregate): Promise<void> {
+  async add(budget: BudgetAggregate): Promise<void> {
+    this.aggregates.push(budget);
+  }
+
+  async update(budget: BudgetAggregate): Promise<void> {
     const budgetToUpdate = this.aggregates.findIndex(
       (a) => a.budgetId == budget.budgetId,
     );
-    if (budgetToUpdate == -1) this.aggregates.push(budget);
-    else this.aggregates[budgetToUpdate] = budget;
+    if (budgetToUpdate == -1) {
+      throw new Error("Budget to update does not exist");
+    } else this.aggregates[budgetToUpdate] = budget;
   }
-
   printCategoryState() {
     this.aggregates.forEach((a) => console.log(a));
   }
-
-  // printExpensesState() {
-  //   this.aggregates.forEach((a) => console.log(a));
-  // }
 }

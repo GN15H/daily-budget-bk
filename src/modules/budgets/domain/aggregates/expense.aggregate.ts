@@ -9,11 +9,11 @@ export interface ExpenseAggregateProps {
 
 export class ExpenseAggregate {
   public readonly id: string;
-  public readonly categoryId: string;
   public readonly monthBudgetId: string;
+  categoryId: string;
   tag: string;
   value: number;
-  date: Date;
+  public readonly date: Date;
 
   constructor({
     id,
@@ -44,6 +44,16 @@ export class ExpenseAggregate {
     tag: string;
     monthBudgetId: string;
   }): ExpenseAggregate {
+    if (date > new Date()) {
+      throw new Error("Date cannot be greater than today");
+    }
+    if (tag.length == 0) {
+      throw new Error("Tag must not be empty");
+    }
+    if (value < 0 || Number.isNaN(value)) {
+      throw new Error("Value must be a valid positive number");
+    }
+
     return new ExpenseAggregate({
       id: crypto.randomUUID(),
       categoryId: categoryId,
@@ -52,5 +62,28 @@ export class ExpenseAggregate {
       tag: tag,
       monthBudgetId: monthBudgetId,
     });
+  }
+
+  update({
+    tag,
+    value,
+    categoryId,
+  }: {
+    tag: string;
+    value: number;
+    categoryId: string;
+  }) {
+    if (tag.length == 0) {
+      throw new Error("Tag must not be empty");
+    }
+    if (value < 0 || Number.isNaN(value)) {
+      throw new Error("Value must be a valid positive number");
+    }
+    if (categoryId.length == 0) {
+      throw new Error("Category must not be empty");
+    }
+    this.tag = tag;
+    this.value = value;
+    this.categoryId = categoryId;
   }
 }
