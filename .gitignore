@@ -156,6 +156,9 @@ dist
 # SvelteKit build / generate output
 .svelte-kit
 
+#Vitest reports and artifacts
+.vitest
+
 # End of https://www.toptal.com/developers/gitignore/api/node,linux
 
 claude-session.txt
