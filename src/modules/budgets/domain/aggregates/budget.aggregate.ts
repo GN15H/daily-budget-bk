@@ -66,6 +66,10 @@ export class BudgetAggregate {
 
     const categoryToUpdateIdx = this.categories.findIndex((c) => c.id == id);
 
+    if (categoryToUpdateIdx == -1) {
+      throw new Error("Category does not exist");
+    }
+
     const updatedCategory = new Category({
       id: id,
       budgetId: this.budgetId,
