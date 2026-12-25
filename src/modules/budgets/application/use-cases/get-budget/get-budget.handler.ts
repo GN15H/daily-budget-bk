@@ -1,0 +1,28 @@
+import { GetBudgetPort } from "../../ports/input/get-budget.port.ts";
+import type { BudgetRepositoryPort } from "../../ports/output/budget-repository.port.ts";
+import type { GetBudgetInput } from "./get-budget.input.ts";
+import type { GetBudgetOutput } from "./get-budget.output.ts";
+
+export class GetBudgetHandler extends GetBudgetPort {
+  private readonly budgetsRepository: BudgetRepositoryPort;
+  constructor(budgetsRepository: BudgetRepositoryPort) {
+    super();
+    this.budgetsRepository = budgetsRepository;
+  }
+  async execute(input: GetBudgetInput): Promise<GetBudgetOutput> {
+    const budget = await this.budgetsRepository.findById(input.id);
+    if (!budget) {
+      throw new Error("Budget does not exist");
+    }
+    return {
+      id: budget.id,
+      name: budget.description,
+      description: budget.description,
+      categories: budget.getCategories().map((c) => ({
+        id: c.id,
+        name: c.name,
+        description: c.description,
+      })),
+    };
+  }
+}

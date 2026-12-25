@@ -4,4 +4,5 @@ export abstract class BudgetRepositoryPort {
   abstract findById(id: string): Promise<BudgetAggregate | null>;
   abstract add(budget: BudgetAggregate): Promise<void>;
   abstract update(budget: BudgetAggregate): Promise<void>;
+  abstract getAll(): Promise<BudgetAggregate[]>;
 }
