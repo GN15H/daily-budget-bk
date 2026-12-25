@@ -6,10 +6,10 @@ export interface MonthBudgetAggregateProps {
 }
 
 export class MonthBudgetAggregate {
-  id: string;
-  budgetId: string;
-  date: Date;
-  budgetValue: number;
+  public readonly id: string;
+  public readonly budgetId: string;
+  public readonly date: Date;
+  private _budgetValue: number;
 
   constructor({
     id: monthBudgetId,
@@ -20,7 +20,11 @@ export class MonthBudgetAggregate {
     this.id = monthBudgetId;
     this.budgetId = budgetId;
     this.date = date;
-    this.budgetValue = budgetValue;
+    this._budgetValue = budgetValue;
+  }
+
+  get budgetValue(): number {
+    return this._budgetValue;
   }
 
   static create({
@@ -43,10 +47,10 @@ export class MonthBudgetAggregate {
     });
   }
 
-  udpate(budgetValue: number) {
-    if (budgetValue <= 0) {
+  update(budgetValue: number) {
+    if (budgetValue <= 0 || Number.isNaN(budgetValue)) {
       throw new Error("Budget value must be positive");
     }
-    this.budgetValue = budgetValue;
+    this._budgetValue = budgetValue;
   }
 }

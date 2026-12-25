@@ -7,21 +7,31 @@ export interface CategoryProps {
 export class Category {
   public readonly id: string;
   public readonly budgetId: string;
-  public name: string;
-  public description: string;
+  private _name: string;
+  private _description: string;
 
   constructor({ id, budgetId, name, description }: CategoryProps) {
     this.id = id;
     this.budgetId = budgetId;
-    this.name = name;
-    this.description = description;
+    this._name = name;
+    this._description = description;
+  }
+
+  get name(): string {
+    return this._name;
+  }
+
+  get description(): string {
+    return this._description;
   }
 
   static create({
+    id,
     budgetId,
     name,
     description,
   }: {
+    id?: string;
     budgetId: string;
     name: string;
     description: string;
@@ -34,10 +44,18 @@ export class Category {
     }
 
     return new Category({
-      id: crypto.randomUUID(),
+      id: id ?? crypto.randomUUID(),
       budgetId: budgetId,
       name: name,
       description: description,
     });
+  }
+
+  update({ name, description }: { name: string; description?: string }) {
+    if (name.length == 0) {
+      throw new Error("Category name must not be empty");
+    }
+    this._name = name;
+    this._description = description ?? this._description;
   }
 }

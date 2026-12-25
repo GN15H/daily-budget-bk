@@ -1,25 +1,25 @@
 import { Category } from "../entities/category.ts";
 
 export interface BudgetAggregateProps {
-  budgetId: string;
+  id: string;
   name: string;
   description: string;
   categories: Category[];
 }
 
 export class BudgetAggregate {
-  budgetId: string;
-  name: string;
+  public readonly id: string;
+  public readonly name: string;
   description: string;
   private categories: Category[];
 
   constructor({
-    budgetId,
+    id: budgetId,
     name,
     description,
     categories,
   }: BudgetAggregateProps) {
-    this.budgetId = budgetId;
+    this.id = budgetId;
     this.name = name;
     this.description = description;
     this.categories = categories;
@@ -32,9 +32,6 @@ export class BudgetAggregate {
     name: string;
     description: string;
   }): Category {
-    if (name.length == 0) {
-      throw new Error("Category name must not be empty");
-    }
     const categoryExists = this.categories.some((c) => c.name == name);
 
     if (categoryExists) {
@@ -42,7 +39,7 @@ export class BudgetAggregate {
     }
 
     const category = Category.create({
-      budgetId: this.budgetId,
+      budgetId: this.id,
       name: name,
       description: description,
     });
@@ -70,21 +67,18 @@ export class BudgetAggregate {
       throw new Error("Category with same name already exists");
     }
 
-    const categoryToUpdateIdx = this.categories.findIndex((c) => c.id == id);
+    const categoryToUpdate = this.categories.find((c) => c.id == id);
 
-    if (categoryToUpdateIdx == -1) {
+    if (!categoryToUpdate) {
       throw new Error("Category does not exist");
     }
 
-    const updatedCategory = new Category({
-      id: id,
-      budgetId: this.budgetId,
+    categoryToUpdate.update({
       name: name,
       description: description,
     });
 
-    this.categories[categoryToUpdateIdx] = updatedCategory;
-    return updatedCategory;
+    return categoryToUpdate;
   }
 
   findCategory(idOrName: string): Category | null {

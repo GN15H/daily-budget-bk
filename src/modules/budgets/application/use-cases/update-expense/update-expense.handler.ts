@@ -22,7 +22,6 @@ export class UpdateExpenseHandler extends UpdateExpensePort {
 
   async execute(input: UpdateExpenseInput): Promise<void> {
     const expenseToUpdate = await this.expenseRepository.findById(input.id);
-
     if (expenseToUpdate == null) {
       throw new Error("Expense to update does not exist");
     }
@@ -35,14 +34,18 @@ export class UpdateExpenseHandler extends UpdateExpensePort {
     }
 
     const budget = await this.budgetRepository.findById(input.budgetId);
-
+    if (!budget) {
+      throw new Error("Budget does not exist");
+    }
     if (expenseToUpdate.monthBudgetId != monthBudget.id) {
       throw new Error("Expense does not belong to month budget");
     }
+    if (monthBudget.budgetId != budget.id) {
+      throw new Error("Month budget does not belong to budget");
+    }
 
     const relatedCategory =
-      budget?.getCategories().find((c) => c.id == input.categoryId) ?? null;
-
+      budget.getCategories().find((c) => c.id == input.categoryId) ?? null;
     if (relatedCategory == null) {
       throw new Error("Category does not exist");
     }

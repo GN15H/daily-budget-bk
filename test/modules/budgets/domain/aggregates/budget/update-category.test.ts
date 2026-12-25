@@ -4,31 +4,35 @@ import {
   budgetWithoutCategoriesTemplate,
   categoryInputTemplate,
 } from "../../test-data/mock-budget.ts";
+import { Category } from "../../../../../../src/modules/budgets/domain/entities/category.ts";
 
-test.skip("Update of category", () => {
+test("Update of category", () => {
   const testBudget = new BudgetAggregate(budgetWithoutCategoriesTemplate);
 
-  const updatedTestCategory = testBudget.addCategory(categoryInputTemplate);
-  updatedTestCategory.name = "Category Name Updated";
-  updatedTestCategory.description = "Category description updated";
-
+  const addedCategory = testBudget.addCategory(categoryInputTemplate);
   const categoriesAmount = testBudget.getCategories().length;
+  const updatedCategory = new Category({
+    id: addedCategory.id,
+    name: addedCategory.name + "updated",
+    description: addedCategory.description + "updated",
+    budgetId: addedCategory.budgetId,
+  });
 
   testBudget.updateCategory({
-    id: updatedTestCategory.id,
-    name: updatedTestCategory.name,
-    description: updatedTestCategory.description,
+    id: updatedCategory.id,
+    name: updatedCategory.name,
+    description: updatedCategory.description,
   });
 
   //Updating and not creating a new one
   expect(testBudget.getCategories().length).toBe(categoriesAmount);
   //Check successfull update
-  expect(testBudget.findCategory(updatedTestCategory.id)).toEqual(
-    updatedTestCategory,
-  );
+  expect(testBudget.findCategory(updatedCategory.id)).toEqual(updatedCategory);
 
   const duplicatedCategory = testBudget.addCategory(categoryInputTemplate);
-  duplicatedCategory.name = "Category Name Updated";
+  duplicatedCategory.update({
+    name: categoryInputTemplate.name + "updated",
+  });
   //Check not allow update to duplicate name
   expect(() => {
     testBudget.updateCategory({

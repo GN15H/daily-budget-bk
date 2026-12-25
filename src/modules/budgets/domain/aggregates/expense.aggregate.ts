@@ -10,9 +10,9 @@ export interface ExpenseAggregateProps {
 export class ExpenseAggregate {
   public readonly id: string;
   public readonly monthBudgetId: string;
-  categoryId: string;
-  tag: string;
-  value: number;
+  private _categoryId: string;
+  private _tag: string;
+  private _value: number;
   public readonly date: Date;
 
   constructor({
@@ -24,11 +24,23 @@ export class ExpenseAggregate {
     monthBudgetId,
   }: ExpenseAggregateProps) {
     this.id = id;
-    this.tag = tag;
-    this.categoryId = categoryId;
-    this.value = value;
+    this._tag = tag;
+    this._categoryId = categoryId;
+    this._value = value;
     this.date = date;
     this.monthBudgetId = monthBudgetId;
+  }
+
+  get categoryId(): string {
+    return this._categoryId;
+  }
+
+  get tag(): string {
+    return this._tag;
+  }
+
+  get value(): number {
+    return this._value;
   }
 
   static create({
@@ -82,8 +94,8 @@ export class ExpenseAggregate {
     if (categoryId.length == 0) {
       throw new Error("Category must not be empty");
     }
-    this.tag = tag;
-    this.value = value;
-    this.categoryId = categoryId;
+    this._tag = tag;
+    this._value = value;
+    this._categoryId = categoryId;
   }
 }

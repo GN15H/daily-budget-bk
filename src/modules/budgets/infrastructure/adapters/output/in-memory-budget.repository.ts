@@ -21,7 +21,7 @@ export class InMemoryBudgetRepositoryAdapter extends BudgetRepositoryPort {
     });
     this.aggregates = [
       new BudgetAggregate({
-        budgetId: "1",
+        id: "1",
         name: "name",
         categories: [category, category2],
         description: "desc",
@@ -30,7 +30,7 @@ export class InMemoryBudgetRepositoryAdapter extends BudgetRepositoryPort {
   }
 
   async findById(id: string): Promise<BudgetAggregate | null> {
-    const budget = this.aggregates.find((a) => a.budgetId == id);
+    const budget = this.aggregates.find((a) => a.id == id);
     return budget ?? null;
   }
 
@@ -39,9 +39,7 @@ export class InMemoryBudgetRepositoryAdapter extends BudgetRepositoryPort {
   }
 
   async update(budget: BudgetAggregate): Promise<void> {
-    const budgetToUpdate = this.aggregates.findIndex(
-      (a) => a.budgetId == budget.budgetId,
-    );
+    const budgetToUpdate = this.aggregates.findIndex((a) => a.id == budget.id);
     if (budgetToUpdate == -1) {
       throw new Error("Budget to update does not exist");
     } else this.aggregates[budgetToUpdate] = budget;

@@ -22,6 +22,6 @@ export class RegisterCategoryHandler extends RegisterCategoryPort {
 
     budget.addCategory(registerCategoryInput);
 
-    await this.budgetRepository.add(budget);
+    await this.budgetRepository.update(budget);
   }
 }
