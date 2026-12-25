@@ -1,6 +1,6 @@
 import { Category } from "../entities/category.ts";
 
-interface BudgetAggregateProps {
+export interface BudgetAggregateProps {
   budgetId: string;
   name: string;
   description: string;
@@ -31,34 +31,34 @@ export class BudgetAggregate {
   }: {
     name: string;
     description: string;
-  }): void {
+  }): Category {
     const categoryExists = this.categories.some((c) => c.name == name);
 
     if (categoryExists) {
       throw new Error("Category with same name already exists");
     }
 
-    this.categories.push(
-      Category.create({
-        budgetId: this.budgetId,
-        name: name,
-        description: description,
-      }),
-    );
+    const category = Category.create({
+      budgetId: this.budgetId,
+      name: name,
+      description: description,
+    });
+    this.categories.push(category);
+    return category;
   }
 
   public updateCategory({
     id,
-    budgetId,
     name,
     description,
   }: {
     id: string;
-    budgetId: string;
     name: string;
     description: string;
-  }): void {
-    const sameNameCategory = this.categories.some((c) => c.name == name);
+  }): Category {
+    const sameNameCategory = this.categories.some(
+      (c) => c.name === name && c.id !== id,
+    );
 
     if (sameNameCategory) {
       throw new Error("Category with same name already exists");
@@ -66,12 +66,22 @@ export class BudgetAggregate {
 
     const categoryToUpdateIdx = this.categories.findIndex((c) => c.id == id);
 
-    this.categories[categoryToUpdateIdx] = new Category({
+    const updatedCategory = new Category({
       id: id,
-      budgetId: budgetId,
+      budgetId: this.budgetId,
       name: name,
       description: description,
     });
+
+    this.categories[categoryToUpdateIdx] = updatedCategory;
+    return updatedCategory;
+  }
+
+  findCategory(idOrName: string): Category | null {
+    return (
+      this.categories.find((c) => c.id == idOrName || c.name == idOrName) ??
+      null
+    );
   }
 
   getCategories(): readonly Category[] {

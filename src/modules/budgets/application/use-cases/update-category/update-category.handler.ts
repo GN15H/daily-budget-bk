@@ -24,7 +24,6 @@ export class RegisterCategoryHandler extends UpdateCategoryPort {
       id: updateCategoryInput.id,
       name: updateCategoryInput.name,
       description: updateCategoryInput.description,
-      budgetId: updateCategoryInput.id,
     });
 
     await this.budgetRepository.save(budget);
