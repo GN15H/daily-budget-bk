@@ -2,7 +2,7 @@ import { UpdateCategoryPort } from "../../ports/input/update-category.port.ts";
 import type { BudgetRepositoryPort } from "../../ports/output/budget-repository.port.ts";
 import type { UpdateCategoryInput } from "./update-category.input.ts";
 
-export class RegisterCategoryHandler extends UpdateCategoryPort {
+export class UpdateCategoryHandler extends UpdateCategoryPort {
   private budgetRepository: BudgetRepositoryPort;
 
   constructor(budgetRepository: BudgetRepositoryPort) {

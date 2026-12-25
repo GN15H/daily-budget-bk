@@ -1,11 +1,10 @@
-import { ExpenseAggregate } from "../../../domain/aggregates/expense.aggregate.ts";
 import { UpdateExpensePort } from "../../ports/input/update-expense.port.ts";
 import type { BudgetRepositoryPort } from "../../ports/output/budget-repository.port.ts";
 import type { ExpenseRepositoryPort } from "../../ports/output/expense-repository.port.ts";
 import type { MonthBudgetRepositoryPort } from "../../ports/output/month-budget-repository.port.ts";
 import type { UpdateExpenseInput } from "./update-expense.input.ts";
 
-export class RegisterExpenseHandler extends UpdateExpensePort {
+export class UpdateExpenseHandler extends UpdateExpensePort {
   private monthBudgetRepository: MonthBudgetRepositoryPort;
   private budgetRepository: BudgetRepositoryPort;
   private expenseRepository: ExpenseRepositoryPort;
@@ -22,9 +21,8 @@ export class RegisterExpenseHandler extends UpdateExpensePort {
   }
 
   async execute(updateExpenseInput: UpdateExpenseInput): Promise<void> {
-    const monthBudget = await this.monthBudgetRepository.findByIdAndDate(
-      updateExpenseInput.budgetId,
-      updateExpenseInput.date,
+    const monthBudget = await this.monthBudgetRepository.findById(
+      updateExpenseInput.monthBudgetId,
     );
     if (monthBudget == null) {
       throw new Error("Month budget not defined yet");
@@ -43,14 +41,10 @@ export class RegisterExpenseHandler extends UpdateExpensePort {
       throw new Error("Category does not exist");
     }
 
-    await this.expenseRepository.updateExpense(
-      new ExpenseAggregate({
-        id: updateExpenseInput.id,
-        value: updateExpenseInput.value,
-        categoryId: updateExpenseInput.categoryId,
-        date: updateExpenseInput.date,
-        tag: updateExpenseInput.tag,
-      }),
-    );
+    await this.expenseRepository.updateExpense({
+      id: updateExpenseInput.id,
+      tag: updateExpenseInput.tag,
+      value: updateExpenseInput.value,
+    });
   }
 }
