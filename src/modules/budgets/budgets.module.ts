@@ -3,6 +3,9 @@ import express, {
   type Response,
   type NextFunction,
 } from "express";
+import { GetBudgetsHandler } from "./application/use-cases/get-budgets/get-budgets.handler.ts";
+import { budgetsRepository } from "../../index.ts";
+import { GetBudgetHandler } from "./application/use-cases/get-budget/get-budget.handler.ts";
 
 export const budgetsRouter = express.Router();
 
@@ -21,3 +24,18 @@ budgetsRouter.get("/", (req: Request, res: Response) => {
 budgetsRouter.get("/about", (req: Request, res: Response) => {
   res.send("About birds");
 });
+
+budgetsRouter.get("/budgets", async (req: Request, res: Response) => {
+  const getBudgetsHandler = new GetBudgetsHandler(budgetsRepository);
+  const data = await getBudgetsHandler.execute();
+  res.send(data);
+});
+
+budgetsRouter.get(
+  "/budgets/:budgetId",
+  async (req: Request<{ budgetId: string }>, res: Response) => {
+    const getBudgetHandler = new GetBudgetHandler(budgetsRepository);
+    const data = await getBudgetHandler.execute({ id: req.params.budgetId });
+    res.send(data);
+  },
+);

@@ -13,20 +13,18 @@ export class InMemoryBudgetRepositoryAdapter extends BudgetRepositoryPort {
       name: "cate",
       description: "desc",
     });
-    const category2 = new Category({
-      id: "1",
-      budgetId: "2",
-      name: "cate",
-      description: "desc",
-    });
     this.aggregates = [
       new BudgetAggregate({
         id: "1",
         name: "name",
-        categories: [category, category2],
+        categories: [category],
         description: "desc",
       }),
     ];
+  }
+
+  async getAll(): Promise<BudgetAggregate[]> {
+    return this.aggregates;
   }
 
   async findById(id: string): Promise<BudgetAggregate | null> {
