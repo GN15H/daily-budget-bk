@@ -7,8 +7,18 @@ export class InMemoryBudgetRepositoryAdapter extends BudgetRepositoryPort {
 
   constructor() {
     super();
-    const category = new Category("1", "1", "cate", "desc");
-    const category2 = new Category("2", "1", "cate", "desc");
+    const category = new Category({
+      id: "1",
+      budgetId: "1",
+      name: "cate",
+      description: "desc",
+    });
+    const category2 = new Category({
+      id: "1",
+      budgetId: "2",
+      name: "cate",
+      description: "desc",
+    });
     this.aggregates = [
       new BudgetAggregate({
         budgetId: "1",
