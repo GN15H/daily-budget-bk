@@ -1,5 +1,5 @@
 import { MonthBudgetRepositoryPort } from "../../../application/ports/output/month-budget-repository.port.ts";
-import { ExpenseAggregate } from "../../../domain/aggregates/expense.aggregate.ts";
+// import { ExpenseAggregate } from "../../../domain/aggregates/expense.aggregate.ts";
 import { MonthBudgetAggregate } from "../../../domain/aggregates/month-budget.aggregate.ts";
 // import { Budget } from "../../../domain/entities/budget.ts";
 
@@ -9,13 +9,14 @@ export class InMemoryMonthBudgetRepositoryAdapter extends MonthBudgetRepositoryP
   constructor() {
     super();
     // const budget = new Budget("1", "name", "desc");
-    const expense = new ExpenseAggregate({
-      id: "1",
-      categoryId: "1",
-      tag: "tag",
-      value: 2000,
-      date: new Date(),
-    });
+    // const expense = new ExpenseAggregate({
+    //   id: "1",
+    //   categoryId: "1",
+    //   tag: "tag",
+    //   value: 2000,
+    //   monthBudgetId: "1",
+    //   date: new Date(),
+    // });
     this.aggregates = [
       new MonthBudgetAggregate({
         id: "1",
@@ -26,16 +27,9 @@ export class InMemoryMonthBudgetRepositoryAdapter extends MonthBudgetRepositoryP
     ];
   }
 
-  async findByIdAndDate(
-    id: string,
-    date: Date,
-  ): Promise<MonthBudgetAggregate | null> {
+  async findById(id: string): Promise<MonthBudgetAggregate | null> {
     const monthBudget = this.aggregates.find((a) => {
-      return (
-        a.budgetId == id &&
-        date.getMonth() == a.date.getMonth() &&
-        date.getFullYear() == a.date.getFullYear()
-      );
+      return a.monthBudgetId == id;
     });
     return monthBudget ?? null;
   }
