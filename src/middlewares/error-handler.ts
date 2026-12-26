@@ -12,9 +12,11 @@ export function errorHandler(
   res: Response,
   next: NextFunction,
 ) {
-  console.error(err.stack);
+  if (res.headersSent) {
+    return next(err);
+  }
+  // console.error(err.stack);
   applicationErrorHandler(err, res);
-  next(err);
 }
 
 function applicationErrorHandler(err: Error, res: Response) {
