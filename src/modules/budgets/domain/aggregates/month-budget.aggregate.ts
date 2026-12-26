@@ -38,7 +38,7 @@ export class MonthBudgetAggregate {
     date: Date;
     budgetValue: number;
   }): MonthBudgetAggregate {
-    if (budgetValue <= 0) {
+    if (budgetValue <= 0 || Number.isNaN(budgetValue)) {
       throw new MonthBudgetValueError();
     }
     return new MonthBudgetAggregate({

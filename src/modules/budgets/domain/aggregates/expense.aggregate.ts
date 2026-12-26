@@ -2,6 +2,7 @@ import { ExpenseCategoryIdError } from "../errors/expense-category-id.error.ts";
 import { ExpenseDateError } from "../errors/expense-date.error.ts";
 import { ExpenseTagError } from "../errors/expense-tag.error.ts";
 import { ExpenseValueError } from "../errors/expense-value.error.ts";
+import type { MonthBudgetAggregate } from "./month-budget.aggregate.ts";
 
 export interface ExpenseAggregateProps {
   id: string;
@@ -53,15 +54,18 @@ export class ExpenseAggregate {
     date,
     tag,
     categoryId,
-    monthBudgetId,
+    monthBudget,
   }: {
     value: number;
     date: Date;
     categoryId: string;
     tag: string;
-    monthBudgetId: string;
+    monthBudget: MonthBudgetAggregate;
   }): ExpenseAggregate {
-    if (date > new Date()) {
+    if (
+      date.getFullYear() != monthBudget.date.getFullYear() ||
+      date.getMonth() != monthBudget.date.getMonth()
+    ) {
       throw new ExpenseDateError();
     }
     if (tag.length == 0) {
@@ -80,7 +84,7 @@ export class ExpenseAggregate {
       value: value,
       date: date,
       tag: tag,
-      monthBudgetId: monthBudgetId,
+      monthBudgetId: monthBudget.id,
     });
   }
 

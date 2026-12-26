@@ -84,7 +84,7 @@ export class BudgetAggregate {
     return categoryToUpdate;
   }
 
-  findCategory(idOrName: string): Category | null {
+  findCategory(idOrName: string): Omit<Category, "update"> | null {
     return (
       this.categories.find((c) => c.id == idOrName || c.name == idOrName) ??
       null

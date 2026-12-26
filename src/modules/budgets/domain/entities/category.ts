@@ -29,12 +29,10 @@ export class Category {
   }
 
   static create({
-    id,
     budgetId,
     name,
     description,
   }: {
-    id?: string;
     budgetId: string;
     name: string;
     description: string;
@@ -47,7 +45,7 @@ export class Category {
     }
 
     return new Category({
-      id: id ?? crypto.randomUUID(),
+      id: crypto.randomUUID(),
       budgetId: budgetId,
       name: name,
       description: description,
