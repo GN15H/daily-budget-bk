@@ -17,7 +17,7 @@ export class GetBudgetHandler extends GetBudgetPort {
     }
     return {
       id: budget.id,
-      name: budget.description,
+      name: budget.name,
       description: budget.description,
       categories: budget.getCategories().map((c) => ({
         id: c.id,
