@@ -29,9 +29,12 @@ test("Update of category", () => {
   //Check successfull update
   expect(testBudget.findCategory(updatedCategory.id)).toEqual(updatedCategory);
 
-  const duplicatedCategory = testBudget.addCategory(categoryInputTemplate);
-  duplicatedCategory.update({
+  const toBeDuplicatedCategory = testBudget.addCategory(categoryInputTemplate);
+  const duplicatedCategory = new Category({
+    id: toBeDuplicatedCategory.id,
     name: categoryInputTemplate.name + "updated",
+    description: toBeDuplicatedCategory.description,
+    budgetId: toBeDuplicatedCategory.budgetId,
   });
   //Check not allow update to duplicate name
   expect(() => {
