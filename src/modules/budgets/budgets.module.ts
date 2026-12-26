@@ -6,6 +6,7 @@ import express, {
 import { GetBudgetsHandler } from "./application/use-cases/get-budgets/get-budgets.handler.ts";
 import { budgetsRepository } from "../../index.ts";
 import { GetBudgetHandler } from "./application/use-cases/get-budget/get-budget.handler.ts";
+import { RegisterCategoryHandler } from "./application/use-cases/register-category/register-category.handler.ts";
 
 export const budgetsRouter = express.Router();
 
@@ -39,3 +40,13 @@ budgetsRouter.get(
     res.send(data);
   },
 );
+
+budgetsRouter.post("/category", async (req: Request, res: Response) => {
+  const registerCategoryHandler = new RegisterCategoryHandler(
+    budgetsRepository,
+  );
+  await registerCategoryHandler.execute(
+    req.body as { name: string; description: string; budgetId: string },
+  );
+  res.status(201).send();
+});

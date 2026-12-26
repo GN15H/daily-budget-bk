@@ -11,6 +11,7 @@ const app: Express = express();
 const port = 3000;
 
 app.use(pinoHttp({ logger }));
+app.use(express.json());
 
 app.get("/", (req: Request, res: Response) => {
   res.send("Hello World!");
