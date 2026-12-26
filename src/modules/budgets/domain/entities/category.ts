@@ -1,3 +1,6 @@
+import { CategoryBudgetIdError } from "../errors/category-budget-id.error.ts";
+import { CategoryNameError } from "../errors/category-name.error.ts";
+
 export interface CategoryProps {
   id: string;
   budgetId: string;
@@ -37,10 +40,10 @@ export class Category {
     description: string;
   }): Category {
     if (name.length == 0) {
-      throw new Error("Category name must not be empty");
+      throw new CategoryNameError();
     }
     if (budgetId.length == 0) {
-      throw new Error("Category budget id must not be empty");
+      throw new CategoryBudgetIdError();
     }
 
     return new Category({
@@ -53,7 +56,7 @@ export class Category {
 
   update({ name, description }: { name: string; description?: string }) {
     if (name.length == 0) {
-      throw new Error("Category name must not be empty");
+      throw new CategoryNameError();
     }
     this._name = name;
     this._description = description ?? this._description;

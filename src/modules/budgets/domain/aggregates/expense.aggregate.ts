@@ -1,3 +1,8 @@
+import { ExpenseCategoryIdError } from "../errors/expense-category-id.error.ts";
+import { ExpenseDateError } from "../errors/expense-date.error.ts";
+import { ExpenseTagError } from "../errors/expense-tag.error.ts";
+import { ExpenseValueError } from "../errors/expense-value.error.ts";
+
 export interface ExpenseAggregateProps {
   id: string;
   categoryId: string;
@@ -57,13 +62,16 @@ export class ExpenseAggregate {
     monthBudgetId: string;
   }): ExpenseAggregate {
     if (date > new Date()) {
-      throw new Error("Date cannot be greater than today");
+      throw new ExpenseDateError();
     }
     if (tag.length == 0) {
-      throw new Error("Tag must not be empty");
+      throw new ExpenseTagError();
     }
     if (value < 0 || Number.isNaN(value)) {
-      throw new Error("Value must be a valid positive number");
+      throw new ExpenseValueError();
+    }
+    if (categoryId.length == 0) {
+      throw new ExpenseCategoryIdError();
     }
 
     return new ExpenseAggregate({
@@ -86,13 +94,13 @@ export class ExpenseAggregate {
     categoryId: string;
   }) {
     if (tag.length == 0) {
-      throw new Error("Tag must not be empty");
+      throw new ExpenseTagError();
     }
     if (value < 0 || Number.isNaN(value)) {
-      throw new Error("Value must be a valid positive number");
+      throw new ExpenseValueError();
     }
     if (categoryId.length == 0) {
-      throw new Error("Category must not be empty");
+      throw new ExpenseCategoryIdError();
     }
     this._tag = tag;
     this._value = value;

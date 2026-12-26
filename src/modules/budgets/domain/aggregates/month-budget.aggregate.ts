@@ -1,3 +1,5 @@
+import { MonthBudgetValueError } from "../errors/month-budget-value.error.ts";
+
 export interface MonthBudgetAggregateProps {
   id: string;
   budgetId: string;
@@ -37,7 +39,7 @@ export class MonthBudgetAggregate {
     budgetValue: number;
   }): MonthBudgetAggregate {
     if (budgetValue <= 0) {
-      throw new Error("Budget value must be positive");
+      throw new MonthBudgetValueError();
     }
     return new MonthBudgetAggregate({
       id: crypto.randomUUID(),
@@ -49,7 +51,7 @@ export class MonthBudgetAggregate {
 
   update(budgetValue: number) {
     if (budgetValue <= 0 || Number.isNaN(budgetValue)) {
-      throw new Error("Budget value must be positive");
+      throw new MonthBudgetValueError();
     }
     this._budgetValue = budgetValue;
   }

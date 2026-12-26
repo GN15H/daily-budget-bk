@@ -1,30 +1,10 @@
-import express, {
-  type Request,
-  type Response,
-  type NextFunction,
-} from "express";
+import express, { type Request, type Response } from "express";
 import { GetBudgetsHandler } from "./application/use-cases/get-budgets/get-budgets.handler.ts";
 import { budgetsRepository } from "../../index.ts";
 import { GetBudgetHandler } from "./application/use-cases/get-budget/get-budget.handler.ts";
 import { RegisterCategoryHandler } from "./application/use-cases/register-category/register-category.handler.ts";
 
 export const budgetsRouter = express.Router();
-
-// middleware that is specific to this router
-const timeLog = (req: Request, res: Response, next: NextFunction) => {
-  console.log("Time: ", Date.now());
-  next();
-};
-budgetsRouter.use(timeLog);
-
-// define the home page route
-budgetsRouter.get("/", (req: Request, res: Response) => {
-  res.send("Birds home page");
-});
-// define the about route
-budgetsRouter.get("/about", (req: Request, res: Response) => {
-  res.send("About birds");
-});
 
 budgetsRouter.get("/budgets", async (req: Request, res: Response) => {
   const getBudgetsHandler = new GetBudgetsHandler(budgetsRepository);

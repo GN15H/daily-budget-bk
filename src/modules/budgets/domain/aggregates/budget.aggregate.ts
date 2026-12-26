@@ -1,4 +1,7 @@
 import { Category } from "../entities/category.ts";
+import { CategoryNameDuplicateError } from "../errors/category-name-duplicate.error.ts";
+import { CategoryNameError } from "../errors/category-name.error.ts";
+import { CategoryNotRelatedError } from "../errors/category-not-related.error.ts";
 
 export interface BudgetAggregateProps {
   id: string;
@@ -35,7 +38,7 @@ export class BudgetAggregate {
     const categoryExists = this.categories.some((c) => c.name == name);
 
     if (categoryExists) {
-      throw new Error("Category with same name already exists");
+      throw new CategoryNameDuplicateError();
     }
 
     const category = Category.create({
@@ -57,20 +60,20 @@ export class BudgetAggregate {
     description: string;
   }): Category {
     if (name.length == 0) {
-      throw new Error("Category name must not be empty");
+      throw new CategoryNameError();
     }
     const sameNameCategory = this.categories.some(
       (c) => c.name === name && c.id !== id,
     );
 
     if (sameNameCategory) {
-      throw new Error("Category with same name already exists");
+      throw new CategoryNameDuplicateError();
     }
 
     const categoryToUpdate = this.categories.find((c) => c.id == id);
 
     if (!categoryToUpdate) {
-      throw new Error("Category does not exist");
+      throw new CategoryNotRelatedError();
     }
 
     categoryToUpdate.update({
