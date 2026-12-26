@@ -52,7 +52,7 @@ export class RegisterExpenseHandler extends RegisterExpensePort {
     await this.expenseRepository.add(
       ExpenseAggregate.create({
         categoryId: input.categoryId,
-        monthBudgetId: monthBudget.id,
+        monthBudget: monthBudget,
         value: input.value,
         tag: input.tag,
         date: input.date,

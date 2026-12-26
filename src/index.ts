@@ -2,6 +2,7 @@ import express, { type Express, type Request, type Response } from "express";
 import { pinoHttp } from "pino-http";
 import { logger } from "./middlewares/logger.ts";
 import { budgetsRouter } from "./modules/budgets/infrastructure/adapters/inbound/http/budgets.module.ts";
+import { errorHandler } from "./middlewares/error-handler.ts";
 
 const app: Express = express();
 const port = 3000;
@@ -18,3 +19,4 @@ app.listen(port, () => {
 });
 
 app.use("/daily-budget", budgetsRouter);
+app.use(errorHandler);

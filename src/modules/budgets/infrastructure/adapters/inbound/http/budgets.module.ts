@@ -5,7 +5,6 @@ import { RegisterCategoryHandler } from "../../../../application/use-cases/regis
 import {
   applicationErrorHandler,
   domainErrorHandler,
-  errorHandler,
 } from "./middleware/error-handler.ts";
 import { InMemoryBudgetRepositoryAdapter } from "../../output/in-memory-budget.repository.ts";
 import { GetBudgetController } from "./controllers/get-budget.controller.ts";
@@ -37,4 +36,3 @@ registerRoutes(budgetsRouter);
 
 budgetsRouter.use(domainErrorHandler);
 budgetsRouter.use(applicationErrorHandler);
-budgetsRouter.use(errorHandler);

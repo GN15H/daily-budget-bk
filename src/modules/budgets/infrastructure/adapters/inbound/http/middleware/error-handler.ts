@@ -15,18 +15,6 @@ import { ExpenseTagError } from "../../../../../domain/errors/expense-tag.error.
 import { ExpenseValueError } from "../../../../../domain/errors/expense-value.error.ts";
 import { MonthBudgetValueError } from "../../../../../domain/errors/month-budget-value.error.ts";
 
-export function errorHandler(
-  err: Error,
-  _: Request,
-  res: Response,
-  next: NextFunction,
-) {
-  if (res.headersSent) {
-    return next(err);
-  }
-  res.status(500).send("Something went wrong.");
-}
-
 export function applicationErrorHandler(
   err: Error,
   _: Request,
