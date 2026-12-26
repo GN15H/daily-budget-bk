@@ -1,15 +1,7 @@
 import express, { type Express, type Request, type Response } from "express";
-import { budgetsRouter } from "./modules/budgets/budgets.module.ts";
-import { InMemoryBudgetRepositoryAdapter } from "./modules/budgets/infrastructure/adapters/output/in-memory-budget.repository.ts";
-import {
-  applicationErrorHandler,
-  domainErrorHandler,
-  errorHandler,
-} from "./middlewares/error-handler.ts";
 import { pinoHttp } from "pino-http";
 import { logger } from "./middlewares/logger.ts";
-
-export const budgetsRepository = new InMemoryBudgetRepositoryAdapter();
+import { budgetsRouter } from "./modules/budgets/infrastructure/adapters/inbound/http/budgets.module.ts";
 
 const app: Express = express();
 const port = 3000;
@@ -26,7 +18,3 @@ app.listen(port, () => {
 });
 
 app.use("/daily-budget", budgetsRouter);
-
-app.use(domainErrorHandler);
-app.use(applicationErrorHandler);
-app.use(errorHandler);

@@ -1,4 +1,3 @@
-// logger.js
 import pino from "pino";
 
 const transport = pino.transport({

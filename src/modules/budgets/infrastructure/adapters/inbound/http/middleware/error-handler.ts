@@ -1,19 +1,19 @@
 import { type Request, type Response, type NextFunction } from "express";
-import { BudgetNotFoundError } from "../modules/budgets/application/errors/budget-not-found.error.ts";
-import { CategoryNotFoundError } from "../modules/budgets/application/errors/category-not-related.error.ts";
-import { ExpenseNotFoundError } from "../modules/budgets/application/errors/expense-not-found.error.ts";
-import { ExpenseNotRelatedError } from "../modules/budgets/application/errors/expense-not-related.error.ts";
-import { MonthBudgetNotFoundError } from "../modules/budgets/application/errors/month-budget-not-found.error.ts";
-import { MonthBudgetNotRelatedError } from "../modules/budgets/application/errors/month-budget-not-related.error.ts";
-import { CategoryBudgetIdError } from "../modules/budgets/domain/errors/category-budget-id.error.ts";
-import { CategoryNameDuplicateError } from "../modules/budgets/domain/errors/category-name-duplicate.error.ts";
-import { CategoryNameError } from "../modules/budgets/domain/errors/category-name.error.ts";
-import { CategoryNotRelatedError } from "../modules/budgets/domain/errors/category-not-related.error.ts";
-import { ExpenseCategoryIdError } from "../modules/budgets/domain/errors/expense-category-id.error.ts";
-import { ExpenseDateError } from "../modules/budgets/domain/errors/expense-date.error.ts";
-import { ExpenseTagError } from "../modules/budgets/domain/errors/expense-tag.error.ts";
-import { ExpenseValueError } from "../modules/budgets/domain/errors/expense-value.error.ts";
-import { MonthBudgetValueError } from "../modules/budgets/domain/errors/month-budget-value.error.ts";
+import { BudgetNotFoundError } from "../../../../../application/errors/budget-not-found.error.ts";
+import { CategoryNotFoundError } from "../../../../../application/errors/category-not-related.error.ts";
+import { ExpenseNotFoundError } from "../../../../../application/errors/expense-not-found.error.ts";
+import { ExpenseNotRelatedError } from "../../../../../application/errors/expense-not-related.error.ts";
+import { MonthBudgetNotFoundError } from "../../../../../application/errors/month-budget-not-found.error.ts";
+import { MonthBudgetNotRelatedError } from "../../../../../application/errors/month-budget-not-related.error.ts";
+import { CategoryBudgetIdError } from "../../../../../domain/errors/category-budget-id.error.ts";
+import { CategoryNameDuplicateError } from "../../../../../domain/errors/category-name-duplicate.error.ts";
+import { CategoryNameError } from "../../../../../domain/errors/category-name.error.ts";
+import { CategoryNotRelatedError } from "../../../../../domain/errors/category-not-related.error.ts";
+import { ExpenseCategoryIdError } from "../../../../../domain/errors/expense-category-id.error.ts";
+import { ExpenseDateError } from "../../../../../domain/errors/expense-date.error.ts";
+import { ExpenseTagError } from "../../../../../domain/errors/expense-tag.error.ts";
+import { ExpenseValueError } from "../../../../../domain/errors/expense-value.error.ts";
+import { MonthBudgetValueError } from "../../../../../domain/errors/month-budget-value.error.ts";
 
 export function errorHandler(
   err: Error,
@@ -33,6 +33,7 @@ export function applicationErrorHandler(
   res: Response,
   next: NextFunction,
 ) {
+  console.error(err.stack);
   if (err instanceof BudgetNotFoundError) {
     return res.status(404).json({
       code: err.code,
@@ -78,6 +79,7 @@ export function domainErrorHandler(
   res: Response,
   next: NextFunction,
 ) {
+  console.error(err.stack);
   if (err instanceof CategoryBudgetIdError) {
     return res.status(422).json({
       code: err.code,
