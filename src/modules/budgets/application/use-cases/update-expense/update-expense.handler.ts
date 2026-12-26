@@ -1,3 +1,9 @@
+import { BudgetNotFoundError } from "../../errors/budget-not-found.error.ts";
+import { CategoryNotFoundError } from "../../errors/category-not-related.error.ts";
+import { ExpenseNotFoundError } from "../../errors/expense-not-found.error.ts";
+import { ExpenseNotRelatedError } from "../../errors/expense-not-related.error.ts";
+import { MonthBudgetNotFoundError } from "../../errors/month-budget-not-found.error.ts";
+import { MonthBudgetNotRelatedError } from "../../errors/month-budget-not-related.error.ts";
 import { UpdateExpensePort } from "../../ports/input/update-expense.port.ts";
 import type { BudgetRepositoryPort } from "../../ports/output/budget-repository.port.ts";
 import type { ExpenseRepositoryPort } from "../../ports/output/expense-repository.port.ts";
@@ -23,31 +29,31 @@ export class UpdateExpenseHandler extends UpdateExpensePort {
   async execute(input: UpdateExpenseInput): Promise<void> {
     const expenseToUpdate = await this.expenseRepository.findById(input.id);
     if (expenseToUpdate == null) {
-      throw new Error("Expense to update does not exist");
+      throw new ExpenseNotFoundError();
     }
 
     const monthBudget = await this.monthBudgetRepository.findById(
       input.monthBudgetId,
     );
     if (monthBudget == null) {
-      throw new Error("Month budget not defined yet");
+      throw new MonthBudgetNotFoundError();
     }
 
     const budget = await this.budgetRepository.findById(input.budgetId);
     if (!budget) {
-      throw new Error("Budget does not exist");
+      throw new BudgetNotFoundError();
     }
     if (expenseToUpdate.monthBudgetId != monthBudget.id) {
-      throw new Error("Expense does not belong to month budget");
+      throw new ExpenseNotRelatedError();
     }
     if (monthBudget.budgetId != budget.id) {
-      throw new Error("Month budget does not belong to budget");
+      throw new MonthBudgetNotRelatedError();
     }
 
     const relatedCategory =
       budget.getCategories().find((c) => c.id == input.categoryId) ?? null;
     if (relatedCategory == null) {
-      throw new Error("Category does not exist");
+      throw new CategoryNotFoundError();
     }
 
     expenseToUpdate.update({

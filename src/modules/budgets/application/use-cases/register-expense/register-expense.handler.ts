@@ -1,4 +1,8 @@
 import { ExpenseAggregate } from "../../../domain/aggregates/expense.aggregate.ts";
+import { BudgetNotFoundError } from "../../errors/budget-not-found.error.ts";
+import { CategoryNotFoundError } from "../../errors/category-not-related.error.ts";
+import { MonthBudgetNotFoundError } from "../../errors/month-budget-not-found.error.ts";
+import { MonthBudgetNotRelatedError } from "../../errors/month-budget-not-related.error.ts";
 import { RegisterExpensePort } from "../../ports/input/register-expense.port.ts";
 import type { BudgetRepositoryPort } from "../../ports/output/budget-repository.port.ts";
 import type { ExpenseRepositoryPort } from "../../ports/output/expense-repository.port.ts";
@@ -26,16 +30,23 @@ export class RegisterExpenseHandler extends RegisterExpensePort {
       input.monthBudgetId,
     );
     if (monthBudget == null) {
-      throw new Error("Month budget not defined yet");
+      throw new MonthBudgetNotFoundError();
     }
 
     const budget = await this.budgetRepository.findById(input.budgetId);
 
+    if (budget == null) {
+      throw new BudgetNotFoundError();
+    }
+    if (monthBudget.budgetId != budget.id) {
+      throw new MonthBudgetNotRelatedError();
+    }
+
     const relatedCategory =
-      budget?.getCategories().find((c) => c.id == input.categoryId) ?? null;
+      budget.getCategories().find((c) => c.id == input.categoryId) ?? null;
 
     if (relatedCategory == null) {
-      throw new Error("Category does not exist");
+      throw new CategoryNotFoundError();
     }
 
     await this.expenseRepository.add(

@@ -1,22 +1,33 @@
 import { MonthBudgetAggregate } from "../../../domain/aggregates/month-budget.aggregate.ts";
+import { BudgetNotFoundError } from "../../errors/budget-not-found.error.ts";
 import { RegisterMonthBudgetPort } from "../../ports/input/register-month-budget.port.ts";
+import type { BudgetRepositoryPort } from "../../ports/output/budget-repository.port.ts";
 import type { MonthBudgetRepositoryPort } from "../../ports/output/month-budget-repository.port.ts";
 import type { RegisterMonthBudgetInput } from "./register-month-budget.input.ts";
 
 export class RegisterMonthBudgetHandler extends RegisterMonthBudgetPort {
   private monthBudgetRepository: MonthBudgetRepositoryPort;
+  private budgetRepository: BudgetRepositoryPort;
 
-  constructor(monthBudgetRepository: MonthBudgetRepositoryPort) {
+  constructor(
+    monthBudgetRepository: MonthBudgetRepositoryPort,
+    budgetRepository: BudgetRepositoryPort,
+  ) {
     super();
     this.monthBudgetRepository = monthBudgetRepository;
+    this.budgetRepository = budgetRepository;
   }
 
-  async execute(registerMonthBudget: RegisterMonthBudgetInput): Promise<void> {
+  async execute(input: RegisterMonthBudgetInput): Promise<void> {
+    const budget = await this.budgetRepository.findById(input.budgetId);
+    if (budget == null) {
+      throw new BudgetNotFoundError();
+    }
     await this.monthBudgetRepository.add(
       MonthBudgetAggregate.create({
-        budgetId: registerMonthBudget.budgetId,
-        budgetValue: registerMonthBudget.budgetValue,
-        date: registerMonthBudget.date,
+        budgetId: input.budgetId,
+        budgetValue: input.budgetValue,
+        date: input.date,
       }),
     );
   }

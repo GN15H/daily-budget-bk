@@ -1,6 +1,7 @@
 import express, { type Express, type Request, type Response } from "express";
 import { budgetsRouter } from "./modules/budgets/budgets.module.ts";
 import { InMemoryBudgetRepositoryAdapter } from "./modules/budgets/infrastructure/adapters/output/in-memory-budget.repository.ts";
+import { errorHandler } from "./middlewares/error-handler.ts";
 
 export const budgetsRepository = new InMemoryBudgetRepositoryAdapter();
 
@@ -16,3 +17,4 @@ app.listen(port, () => {
 });
 
 app.use("/daily-budget", budgetsRouter);
+app.use(errorHandler);

@@ -1,3 +1,4 @@
+import { BudgetNotFoundError } from "../../errors/budget-not-found.error.ts";
 import { UpdateCategoryPort } from "../../ports/input/update-category.port.ts";
 import type { BudgetRepositoryPort } from "../../ports/output/budget-repository.port.ts";
 import type { UpdateCategoryInput } from "./update-category.input.ts";
@@ -17,7 +18,7 @@ export class UpdateCategoryHandler extends UpdateCategoryPort {
       updateCategoryInput.budgetId,
     );
     if (budget == null) {
-      throw new Error("Budget does not exist");
+      throw new BudgetNotFoundError();
     }
 
     budget.updateCategory({

@@ -1,3 +1,4 @@
+import { BudgetNotFoundError } from "../../errors/budget-not-found.error.ts";
 import { GetBudgetPort } from "../../ports/input/get-budget.port.ts";
 import type { BudgetRepositoryPort } from "../../ports/output/budget-repository.port.ts";
 import type { GetBudgetInput } from "./get-budget.input.ts";
@@ -12,7 +13,7 @@ export class GetBudgetHandler extends GetBudgetPort {
   async execute(input: GetBudgetInput): Promise<GetBudgetOutput> {
     const budget = await this.budgetsRepository.findById(input.id);
     if (!budget) {
-      throw new Error("Budget does not exist");
+      throw new BudgetNotFoundError();
     }
     return {
       id: budget.id,
