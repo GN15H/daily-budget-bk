@@ -34,7 +34,7 @@ export class BudgetAggregate {
   }: {
     name: string;
     description: string;
-  }): Category {
+  }): Omit<Category, "update"> {
     const categoryExists = this.categories.some((c) => c.name == name);
 
     if (categoryExists) {
@@ -58,7 +58,7 @@ export class BudgetAggregate {
     id: string;
     name: string;
     description: string;
-  }): Category {
+  }): Omit<Category, "update"> {
     if (name.length == 0) {
       throw new CategoryNameError();
     }
@@ -91,7 +91,7 @@ export class BudgetAggregate {
     );
   }
 
-  getCategories(): readonly Category[] {
+  getCategories(): readonly Omit<Category, "update">[] {
     return this.categories;
   }
 }
