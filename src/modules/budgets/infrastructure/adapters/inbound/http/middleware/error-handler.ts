@@ -1,126 +1,36 @@
 import { type Request, type Response, type NextFunction } from "express";
-import { BudgetNotFoundError } from "../../../../../application/errors/budget-not-found.error.ts";
-import { CategoryNotFoundError } from "../../../../../application/errors/category-not-related.error.ts";
-import { ExpenseNotFoundError } from "../../../../../application/errors/expense-not-found.error.ts";
-import { ExpenseNotRelatedError } from "../../../../../application/errors/expense-not-related.error.ts";
-import { MonthBudgetNotFoundError } from "../../../../../application/errors/month-budget-not-found.error.ts";
-import { MonthBudgetNotRelatedError } from "../../../../../application/errors/month-budget-not-related.error.ts";
-import { CategoryBudgetIdError } from "../../../../../domain/errors/category-budget-id.error.ts";
-import { CategoryNameDuplicateError } from "../../../../../domain/errors/category-name-duplicate.error.ts";
-import { CategoryNameError } from "../../../../../domain/errors/category-name.error.ts";
-import { CategoryNotRelatedError } from "../../../../../domain/errors/category-not-related.error.ts";
-import { ExpenseCategoryIdError } from "../../../../../domain/errors/expense-category-id.error.ts";
-import { ExpenseDateError } from "../../../../../domain/errors/expense-date.error.ts";
-import { ExpenseTagError } from "../../../../../domain/errors/expense-tag.error.ts";
-import { ExpenseValueError } from "../../../../../domain/errors/expense-value.error.ts";
-import { MonthBudgetValueError } from "../../../../../domain/errors/month-budget-value.error.ts";
+import { ApplicationError } from "../../../../../application/application.error.ts";
+import { DomainError } from "../../../../../domain/domain-error.ts";
 
-export function applicationErrorHandler(
+const statusByCode: Record<string, number> = {
+  BUDGET_NOT_FOUND: 404,
+  CATEGORY_NOT_FOUND: 404,
+  EXPENSE_NOT_FOUND: 404,
+  EXPENSE_NOT_RELATED: 422,
+  MONTH_BUDGET_NOT_FOUND: 404,
+  MONTH_BUDGET_NOT_RELATED: 422,
+  INVALID_CATEGORY_BUDGET_ID: 422,
+  DUPLICATE_CATEGORY_NAME: 409,
+  INVALID_CATEGORY_NAME: 422,
+  NOT_RELATED_CATEGORY: 422,
+  INVALID_EXPENSE_CATEGORY_ID: 422,
+  INVALID_EXPENSE_DATE: 422,
+  INVALID_EXPENSE_TAG: 422,
+  INVALID_EXPENSE_VALUE: 422,
+  INVALID_MONTH_BUDGET_VALUE: 422,
+};
+
+export const applicationErrorHandler = (
   err: Error,
   _: Request,
   res: Response,
   next: NextFunction,
-) {
-  console.error(err.stack);
-  if (err instanceof BudgetNotFoundError) {
-    return res.status(404).json({
+) => {
+  if (err instanceof DomainError || err instanceof ApplicationError) {
+    return res.status(statusByCode[err.code] ?? 422).json({
       code: err.code,
       message: err.message,
     });
   }
-  if (err instanceof CategoryNotFoundError) {
-    return res.status(404).json({
-      code: err.code,
-      message: err.message,
-    });
-  }
-  if (err instanceof ExpenseNotFoundError) {
-    return res.status(404).json({
-      code: err.code,
-      message: err.message,
-    });
-  }
-  if (err instanceof ExpenseNotRelatedError) {
-    return res.status(422).json({
-      code: err.code,
-      message: err.message,
-    });
-  }
-  if (err instanceof MonthBudgetNotFoundError) {
-    return res.status(404).json({
-      code: err.code,
-      message: err.message,
-    });
-  }
-  if (err instanceof MonthBudgetNotRelatedError) {
-    return res.status(422).json({
-      code: err.code,
-      message: err.message,
-    });
-  }
-  next(err);
-}
-
-export function domainErrorHandler(
-  err: Error,
-  _: Request,
-  res: Response,
-  next: NextFunction,
-) {
-  console.error(err.stack);
-  if (err instanceof CategoryBudgetIdError) {
-    return res.status(422).json({
-      code: err.code,
-      message: err.message,
-    });
-  }
-  if (err instanceof CategoryNameDuplicateError) {
-    return res.status(409).json({
-      code: err.code,
-      message: err.message,
-    });
-  }
-  if (err instanceof CategoryNameError) {
-    return res.status(422).json({
-      code: err.code,
-      message: err.message,
-    });
-  }
-  if (err instanceof CategoryNotRelatedError) {
-    return res.status(422).json({
-      code: err.code,
-      message: err.message,
-    });
-  }
-  if (err instanceof ExpenseCategoryIdError) {
-    return res.status(422).json({
-      code: err.code,
-      message: err.message,
-    });
-  }
-  if (err instanceof ExpenseDateError) {
-    return res.status(422).json({
-      code: err.code,
-      message: err.message,
-    });
-  }
-  if (err instanceof ExpenseTagError) {
-    return res.status(422).json({
-      code: err.code,
-      message: err.message,
-    });
-  }
-  if (err instanceof ExpenseValueError) {
-    return res.status(422).json({
-      code: err.code,
-      message: err.message,
-    });
-  }
-  if (err instanceof MonthBudgetValueError) {
-    return res.status(422).json({
-      code: err.code,
-      message: err.message,
-    });
-  }
-  next(err);
-}
+  return next(err);
+};

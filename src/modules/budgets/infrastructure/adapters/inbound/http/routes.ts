@@ -1,14 +1,27 @@
 import type { Router } from "express";
-import { controllers } from "./budgets.module.ts";
+import type { ControllersList } from "./controllers/controllers.list.ts";
+import { pathParamsValidator } from "./middleware/path-params-validator.ts";
+import { GetBudgetParamsDto } from "./schemas/get-budget.dto.ts";
+import {
+  RegisterCategoryParamsDto,
+  RegisterCategoryReqBodyDto,
+} from "./schemas/register-category.dto.ts";
+import { requestBodyValidator } from "./middleware/req-body-validator.ts";
 
-export function registerRoutes(budgetsRouter: Router) {
+export function registerRoutes(
+  budgetsRouter: Router,
+  controllers: ControllersList,
+) {
   budgetsRouter.get("/budgets", controllers.getBudgetsController.handle);
   budgetsRouter.get(
     "/budgets/:budgetId",
+    pathParamsValidator(GetBudgetParamsDto),
     controllers.getBudgetController.handle,
   );
   budgetsRouter.post(
-    "/category",
+    "/budgets/:budgetId/categories",
+    pathParamsValidator(RegisterCategoryParamsDto),
+    requestBodyValidator(RegisterCategoryReqBodyDto),
     controllers.registerCategoryController.handle,
   );
 }

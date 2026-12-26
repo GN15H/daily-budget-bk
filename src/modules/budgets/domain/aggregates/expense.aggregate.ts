@@ -64,7 +64,8 @@ export class ExpenseAggregate {
   }): ExpenseAggregate {
     if (
       date.getFullYear() != monthBudget.date.getFullYear() ||
-      date.getMonth() != monthBudget.date.getMonth()
+      date.getMonth() != monthBudget.date.getMonth() ||
+      date > new Date()
     ) {
       throw new ExpenseDateError();
     }

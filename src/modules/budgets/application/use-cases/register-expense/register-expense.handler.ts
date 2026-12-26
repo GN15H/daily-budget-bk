@@ -1,6 +1,6 @@
 import { ExpenseAggregate } from "../../../domain/aggregates/expense.aggregate.ts";
 import { BudgetNotFoundError } from "../../errors/budget-not-found.error.ts";
-import { CategoryNotFoundError } from "../../errors/category-not-related.error.ts";
+import { CategoryNotFoundError } from "../../errors/category-not-found.error.ts";
 import { MonthBudgetNotFoundError } from "../../errors/month-budget-not-found.error.ts";
 import { MonthBudgetNotRelatedError } from "../../errors/month-budget-not-related.error.ts";
 import { RegisterExpensePort } from "../../ports/input/register-expense.port.ts";

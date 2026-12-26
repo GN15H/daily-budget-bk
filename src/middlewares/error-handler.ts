@@ -1,13 +1,17 @@
 import { type Request, type Response, type NextFunction } from "express";
 
 export function errorHandler(
-  err: Error,
-  _: Request,
+  err: Error & { status?: number },
+  req: Request,
   res: Response,
   next: NextFunction,
 ) {
   if (res.headersSent) {
     return next(err);
   }
-  res.status(500).send("Something went wrong.");
+  const status = err.status ?? 500;
+  if (status >= 500) req.log.error({ err });
+  res.status(500).json({
+    message: status < 500 ? "Invalid request" : "Something went wrong",
+  });
 }

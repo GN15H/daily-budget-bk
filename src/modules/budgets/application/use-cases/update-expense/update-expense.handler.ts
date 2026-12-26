@@ -1,5 +1,5 @@
 import { BudgetNotFoundError } from "../../errors/budget-not-found.error.ts";
-import { CategoryNotFoundError } from "../../errors/category-not-related.error.ts";
+import { CategoryNotFoundError } from "../../errors/category-not-found.error.ts";
 import { ExpenseNotFoundError } from "../../errors/expense-not-found.error.ts";
 import { ExpenseNotRelatedError } from "../../errors/expense-not-related.error.ts";
 import { MonthBudgetNotFoundError } from "../../errors/month-budget-not-found.error.ts";

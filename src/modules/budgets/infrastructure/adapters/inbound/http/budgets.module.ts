@@ -2,15 +2,13 @@ import express from "express";
 import { GetBudgetHandler } from "../../../../application/use-cases/get-budget/get-budget.handler.ts";
 import { GetBudgetsHandler } from "../../../../application/use-cases/get-budgets/get-budgets.handler.ts";
 import { RegisterCategoryHandler } from "../../../../application/use-cases/register-category/register-category.handler.ts";
-import {
-  applicationErrorHandler,
-  domainErrorHandler,
-} from "./middleware/error-handler.ts";
-import { InMemoryBudgetRepositoryAdapter } from "../../output/in-memory-budget.repository.ts";
+import { applicationErrorHandler } from "./middleware/error-handler.ts";
 import { GetBudgetController } from "./controllers/get-budget.controller.ts";
 import { GetBudgetsController } from "./controllers/get-budgets.controller.ts";
 import { RegisterCategoryController } from "./controllers/register-category.controller.ts";
 import { registerRoutes } from "./routes.ts";
+import type { ControllersList } from "./controllers/controllers.list.ts";
+import { InMemoryBudgetRepositoryAdapter } from "../../outbound/in-memory-budget.repository.ts";
 
 export const budgetsRouter = express.Router();
 
@@ -24,7 +22,8 @@ const handlers = {
     repositories.budgetsRepository,
   ),
 };
-export const controllers = {
+
+export const controllers: ControllersList = {
   getBudgetController: new GetBudgetController(handlers.getBudgetHandler),
   getBudgetsController: new GetBudgetsController(handlers.getBudgetsHandler),
   registerCategoryController: new RegisterCategoryController(
@@ -32,7 +31,6 @@ export const controllers = {
   ),
 };
 
-registerRoutes(budgetsRouter);
+registerRoutes(budgetsRouter, controllers);
 
-budgetsRouter.use(domainErrorHandler);
 budgetsRouter.use(applicationErrorHandler);

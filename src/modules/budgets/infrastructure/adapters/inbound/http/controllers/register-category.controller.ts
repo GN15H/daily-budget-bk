@@ -7,10 +7,13 @@ export class RegisterCategoryController {
     this.registerCategory = registerCategory;
   }
 
-  handle = async (req: Request, res: Response) => {
-    await this.registerCategory.execute(
-      req.body as { name: string; description: string; budgetId: string },
-    );
-    res.status(201).send();
+  handle = async (req: Request<{ budgetId: string }>, res: Response) => {
+    const categoryId = await this.registerCategory.execute({
+      ...(req.body as { name: string; description: string }),
+      budgetId: req.params.budgetId,
+    });
+    res.status(201).send({
+      categoryId: categoryId,
+    });
   };
 }
