@@ -14,12 +14,16 @@ import { RegisterBudgetHandler } from "../../../../application/use-cases/registe
 import { RegisterMonthBudgetController } from "./controllers/register-month-budget.controller.ts";
 import { InMemoryMonthBudgetRepositoryAdapter } from "../../outbound/in-memory-month-budget.repository.ts";
 import { RegisterMonthBudgetHandler } from "../../../../application/use-cases/register-month-budget/register-month-budget.handler.ts";
+import { InMemoryExpenseRepositoryAdapter } from "../../outbound/in-memory-expense.repository.ts";
+import { RegisterExpenseHandler } from "../../../../application/use-cases/register-expense/register-expense.handler.ts";
+import { RegisterExpenseController } from "./controllers/register-expense.controller.ts";
 
 export const budgetsRouter = express.Router();
 
 const repositories = {
   budgetsRepository: new InMemoryBudgetRepositoryAdapter(),
   monthBudgetsRepository: new InMemoryMonthBudgetRepositoryAdapter(),
+  expenseRepository: new InMemoryExpenseRepositoryAdapter(),
 };
 const handlers = {
   getBudgetHandler: new GetBudgetHandler(repositories.budgetsRepository),
@@ -34,6 +38,11 @@ const handlers = {
     repositories.monthBudgetsRepository,
     repositories.budgetsRepository,
   ),
+  registerExpenseHandler: new RegisterExpenseHandler(
+    repositories.monthBudgetsRepository,
+    repositories.budgetsRepository,
+    repositories.expenseRepository,
+  ),
 };
 
 export const controllers: ControllersList = {
@@ -47,6 +56,9 @@ export const controllers: ControllersList = {
   ),
   registerMonthBudgetController: new RegisterMonthBudgetController(
     handlers.registerMonthBudgetHandler,
+  ),
+  registerExpenseController: new RegisterExpenseController(
+    handlers.registerExpenseHandler,
   ),
 };
 

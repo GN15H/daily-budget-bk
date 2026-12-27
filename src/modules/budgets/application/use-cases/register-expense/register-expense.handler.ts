@@ -25,7 +25,7 @@ export class RegisterExpenseHandler extends RegisterExpensePort {
     this.expenseRepository = expenseRepository;
   }
 
-  async execute(input: RegisterExpenseInput): Promise<void> {
+  async execute(input: RegisterExpenseInput): Promise<string> {
     const monthBudget = await this.monthBudgetRepository.findById(
       input.monthBudgetId,
     );
@@ -48,15 +48,14 @@ export class RegisterExpenseHandler extends RegisterExpensePort {
     if (relatedCategory == null) {
       throw new CategoryNotFoundError();
     }
-
-    await this.expenseRepository.add(
-      ExpenseAggregate.create({
-        categoryId: input.categoryId,
-        monthBudget: monthBudget,
-        value: input.value,
-        tag: input.tag,
-        date: input.date,
-      }),
-    );
+    const newExpense = ExpenseAggregate.create({
+      categoryId: input.categoryId,
+      monthBudget: monthBudget,
+      value: input.value,
+      tag: input.tag,
+      date: input.date,
+    });
+    await this.expenseRepository.add(newExpense);
+    return newExpense.id;
   }
 }

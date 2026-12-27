@@ -1,5 +1,6 @@
 import { ExpenseRepositoryPort } from "../../../application/ports/output/expense-repository.port.ts";
 import { ExpenseAggregate } from "../../../domain/aggregates/expense.aggregate.ts";
+import type { MonthBudgetAggregate } from "../../../domain/aggregates/month-budget.aggregate.ts";
 
 export class InMemoryExpenseRepositoryAdapter extends ExpenseRepositoryPort {
   private expenses: ExpenseAggregate[];
@@ -34,6 +35,12 @@ export class InMemoryExpenseRepositoryAdapter extends ExpenseRepositoryPort {
       throw new Error("Expense to delete does not exist");
     }
     this.expenses.splice(expenseToUpdateIdx, 1);
+  }
+
+  async getExpenseByMonthBudget(
+    monthBudget: MonthBudgetAggregate,
+  ): Promise<ExpenseAggregate[]> {
+    return this.expenses.filter((e) => e.monthBudgetId == monthBudget.budgetId);
   }
 
   printState() {

@@ -10,7 +10,10 @@ export function errorHandler(
     return next(err);
   }
   const status = err.status ?? 500;
-  if (status >= 500) req.log.error({ err });
+  if (status >= 500) {
+    req.log.error({ err });
+    console.error(err.stack);
+  }
   res.status(500).json({
     message: status < 500 ? "Invalid request" : "Something went wrong",
   });
