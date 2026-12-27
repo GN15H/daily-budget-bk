@@ -1,11 +1,11 @@
 import { MonthBudgetNotFoundError } from "../../errors/month-budget-not-found.error.ts";
-import { GetMonthsExpensePort } from "../../ports/input/get-months-expense.port.ts";
+import { GetMonthExpensesPort as GetMonthExpensesPort } from "../../ports/input/get-months-expense.port.ts";
 import type { ExpenseRepositoryPort } from "../../ports/output/expense-repository.port.ts";
 import type { MonthBudgetRepositoryPort } from "../../ports/output/month-budget-repository.port.ts";
 import type { GetMonthsExpenseInput } from "./get-months-expense.input.ts";
 import type { GetMonthsExpenseOutput } from "./get-months-expense.output.ts";
 
-export class GetMonthsExpenseHandler extends GetMonthsExpensePort {
+export class GetMonthExpensesHandler extends GetMonthExpensesPort {
   private readonly expenseRepository: ExpenseRepositoryPort;
   private readonly monthsBudgetRepository: MonthBudgetRepositoryPort;
   constructor(

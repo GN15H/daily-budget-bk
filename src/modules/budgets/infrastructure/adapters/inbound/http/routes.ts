@@ -16,6 +16,7 @@ import {
   RegisterExpenseParamsDto,
   RegisterExpenseReqBodyDto,
 } from "./schemas/register-expense.dto.ts";
+import { GetMonthExpensesParamsDto } from "./schemas/get-month-expenses.dto.ts";
 
 export function registerRoutes(
   budgetsRouter: Router,
@@ -26,6 +27,11 @@ export function registerRoutes(
     "/budgets/:budgetId",
     pathParamsValidator(GetBudgetParamsDto),
     controllers.getBudgetController.handle,
+  );
+  budgetsRouter.get(
+    "/month-budgets/:monthBudgetId/expenses",
+    pathParamsValidator(GetMonthExpensesParamsDto),
+    controllers.getMonthExpenseController.handle,
   );
   budgetsRouter.post(
     "/budgets",
@@ -45,7 +51,7 @@ export function registerRoutes(
     controllers.registerMonthBudgetController.handle,
   );
   budgetsRouter.post(
-    "/budgets/:budgetId/month-budgets/:monthBudgetId/categories/:categoryId",
+    "/budgets/:budgetId/month-budgets/:monthBudgetId/categories/:categoryId/expenses",
     pathParamsValidator(RegisterExpenseParamsDto),
     requestBodyValidator(RegisterExpenseReqBodyDto),
     controllers.registerExpenseController.handle,

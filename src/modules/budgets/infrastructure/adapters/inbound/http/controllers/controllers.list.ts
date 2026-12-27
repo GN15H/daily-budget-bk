@@ -1,5 +1,6 @@
 import type { GetBudgetController } from "./get-budget.controller.ts";
 import type { GetBudgetsController } from "./get-budgets.controller.ts";
+import type { GetMonthExpensesController } from "./get-month-expenses.controller.ts";
 import type { RegisterBudgetController } from "./register-budget.controller.ts";
 import type { RegisterCategoryController } from "./register-category.controller.ts";
 import type { RegisterExpenseController } from "./register-expense.controller.ts";
@@ -8,6 +9,7 @@ import type { RegisterMonthBudgetController } from "./register-month-budget.cont
 export type ControllersList = {
   getBudgetController: GetBudgetController;
   getBudgetsController: GetBudgetsController;
+  getMonthExpenseController: GetMonthExpensesController;
   registerCategoryController: RegisterCategoryController;
   registerBudgetController: RegisterBudgetController;
   registerMonthBudgetController: RegisterMonthBudgetController;
