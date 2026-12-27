@@ -8,13 +8,11 @@ export class RegisterMonthBudgetController {
   }
 
   handle = async (req: Request<{ budgetId: string }>, res: Response) => {
-    console.log("empieza la req", req.body, req.params);
     const budgetId = await this.registerMonthBudget.execute({
       budgetValue: req.body.budgetValue,
       date: new Date(req.body.year, req.body.month - 1, 10),
       budgetId: req.params.budgetId,
     });
-    console.log("termina la req");
     res.send({
       budgetId: budgetId,
     });

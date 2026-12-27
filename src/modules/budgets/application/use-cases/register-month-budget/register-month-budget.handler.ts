@@ -20,7 +20,6 @@ export class RegisterMonthBudgetHandler extends RegisterMonthBudgetPort {
 
   async execute(input: RegisterMonthBudgetInput): Promise<string> {
     const budget = await this.budgetRepository.findById(input.budgetId);
-    console.log("budget", budget);
     if (budget == null) {
       throw new BudgetNotFoundError();
     }
@@ -29,7 +28,6 @@ export class RegisterMonthBudgetHandler extends RegisterMonthBudgetPort {
       budgetValue: input.budgetValue,
       date: input.date,
     });
-    console.log("se crea el newmonth?", newMonthBudget);
     await this.monthBudgetRepository.add(newMonthBudget);
     return newMonthBudget.id;
   }
