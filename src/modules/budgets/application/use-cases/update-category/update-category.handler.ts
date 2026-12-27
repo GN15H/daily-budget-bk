@@ -11,20 +11,19 @@ export class UpdateCategoryHandler extends UpdateCategoryPort {
     this.budgetRepository = budgetRepository;
   }
 
-  public async execute(
-    updateCategoryInput: UpdateCategoryInput,
-  ): Promise<void> {
+  public async execute(input: UpdateCategoryInput): Promise<void> {
     const budget = await this.budgetRepository.findById(
-      updateCategoryInput.budgetId,
+      input.budgetId,
+      input.memberSub,
     );
     if (budget == null) {
       throw new BudgetNotFoundError();
     }
 
     budget.updateCategory({
-      id: updateCategoryInput.id,
-      name: updateCategoryInput.name,
-      description: updateCategoryInput.description,
+      id: input.id,
+      name: input.name,
+      description: input.description,
     });
 
     await this.budgetRepository.update(budget);

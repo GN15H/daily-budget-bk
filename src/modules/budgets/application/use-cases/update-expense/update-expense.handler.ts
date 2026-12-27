@@ -39,7 +39,10 @@ export class UpdateExpenseHandler extends UpdateExpensePort {
       throw new MonthBudgetNotFoundError();
     }
 
-    const budget = await this.budgetRepository.findById(input.budgetId);
+    const budget = await this.budgetRepository.findById(
+      input.budgetId,
+      input.memberSub,
+    );
     if (!budget) {
       throw new BudgetNotFoundError();
     }

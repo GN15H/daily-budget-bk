@@ -18,8 +18,16 @@ export class InMemoryIdentityProvider
         name: "nick",
         email: "nick@gmail.com",
       }),
+      new User({
+        sub: "2",
+        name: "nicksote",
+        email: "coc@gmail.com",
+      }),
     ];
-    this.userHashes = [{ sub: "1", email: "nick@gmail.com", hash: "123" }];
+    this.userHashes = [
+      { sub: "1", email: "nick@gmail.com", hash: "123" },
+      { sub: "2", email: "coc@gmail.com", hash: "123" },
+    ];
   }
   async authenticate(
     email: string,

@@ -33,7 +33,10 @@ export class RegisterExpenseHandler extends RegisterExpensePort {
       throw new MonthBudgetNotFoundError();
     }
 
-    const budget = await this.budgetRepository.findById(input.budgetId);
+    const budget = await this.budgetRepository.findById(
+      input.budgetId,
+      input.memberSub,
+    );
 
     if (budget == null) {
       throw new BudgetNotFoundError();

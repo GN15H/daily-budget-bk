@@ -22,6 +22,7 @@ export class RegisterExpenseController {
       tag: req.body.tag,
       value: req.body.value,
       date: new Date(req.body.year, req.body.month - 1, req.body.day),
+      memberSub: req.user!.sub,
     });
     res.status(201).json({
       expenseId: expenseId,

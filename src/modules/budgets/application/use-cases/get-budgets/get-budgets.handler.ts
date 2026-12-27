@@ -1,5 +1,6 @@
 import { GetBudgetsPort } from "../../ports/input/get-budgets.port.ts";
 import type { BudgetRepositoryPort } from "../../ports/output/budget-repository.port.ts";
+import type { GetBudgetsInput } from "./get-budgets.input.ts";
 import type { GetBudgetsOutput } from "./get-budgets.output.ts";
 
 export class GetBudgetsHandler extends GetBudgetsPort {
@@ -8,8 +9,8 @@ export class GetBudgetsHandler extends GetBudgetsPort {
     super();
     this.budgetsRepository = budgetsRepository;
   }
-  async execute(): Promise<GetBudgetsOutput> {
-    const budgets = await this.budgetsRepository.getAll();
+  async execute(input: GetBudgetsInput): Promise<GetBudgetsOutput> {
+    const budgets = await this.budgetsRepository.getAll(input.memberSub);
     return {
       budgets: budgets.map((b) => ({
         id: b.id,

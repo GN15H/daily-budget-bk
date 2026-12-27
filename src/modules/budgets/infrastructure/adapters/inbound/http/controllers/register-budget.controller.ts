@@ -10,8 +10,7 @@ export class RegisterBudgetController {
   handle = async (req: Request, res: Response) => {
     const budgetId = await this.registerBudget.execute({
       ...(req.body as { name: string; description: string }),
-      //TODO: put respective userSub
-      creatorSub: "1",
+      creatorSub: req.user!.sub,
     });
     res.status(201).send({
       budgetId: budgetId,

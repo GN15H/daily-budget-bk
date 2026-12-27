@@ -29,12 +29,17 @@ export class InMemoryBudgetRepositoryAdapter extends BudgetRepositoryPort {
     ];
   }
 
-  async getAll(): Promise<BudgetAggregate[]> {
-    return this.aggregates;
+  async getAll(memberSub: string): Promise<BudgetAggregate[]> {
+    return this.aggregates.filter((m) => m.hasMember(memberSub));
   }
 
-  async findById(id: string): Promise<BudgetAggregate | null> {
-    const budget = this.aggregates.find((a) => a.id == id);
+  async findById(
+    id: string,
+    memberSub: string,
+  ): Promise<BudgetAggregate | null> {
+    const budget = this.aggregates.find(
+      (a) => a.id == id && a.hasMember(memberSub),
+    );
     return budget ?? null;
   }
 

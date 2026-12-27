@@ -60,6 +60,10 @@ export class BudgetAggregate {
     });
   }
 
+  public hasMember(memberSub: string): boolean {
+    return this.members.some((m) => m.sub == memberSub);
+  }
+
   public addMember({ sub, role }: { sub: string; role: BudgetMemberRole }) {
     const duplicateMember = this.members.some((m) => m.sub == sub);
     if (duplicateMember) {

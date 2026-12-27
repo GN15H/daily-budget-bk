@@ -7,8 +7,8 @@ export class GetBudgetsController {
     this.getBudgets = getBudgets;
   }
 
-  handle = async (_: Request, res: Response) => {
-    const data = await this.getBudgets.execute();
+  handle = async (req: Request, res: Response) => {
+    const data = await this.getBudgets.execute({ memberSub: req.user!.sub });
     res.send(data);
   };
 }

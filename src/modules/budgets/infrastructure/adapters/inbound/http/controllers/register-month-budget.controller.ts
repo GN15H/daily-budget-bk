@@ -12,6 +12,7 @@ export class RegisterMonthBudgetController {
       budgetValue: req.body.budgetValue,
       date: new Date(req.body.year, req.body.month - 1, 10),
       budgetId: req.params.budgetId,
+      memberSub: req.user!.sub,
     });
     res.send({
       budgetId: budgetId,

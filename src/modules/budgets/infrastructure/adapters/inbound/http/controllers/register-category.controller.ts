@@ -11,6 +11,7 @@ export class RegisterCategoryController {
     const categoryId = await this.registerCategory.execute({
       ...(req.body as { name: string; description: string }),
       budgetId: req.params.budgetId,
+      memberSub: req.user!.sub,
     });
     res.status(201).send({
       categoryId: categoryId,

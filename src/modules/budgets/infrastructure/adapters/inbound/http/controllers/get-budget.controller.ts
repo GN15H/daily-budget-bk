@@ -8,7 +8,10 @@ export class GetBudgetController {
   }
 
   handle = async (req: Request<{ budgetId: string }>, res: Response) => {
-    const data = await this.getBudget.execute({ id: req.params.budgetId });
+    const data = await this.getBudget.execute({
+      id: req.params.budgetId,
+      memberSub: req.user!.sub,
+    });
     res.send(data);
   };
 }
