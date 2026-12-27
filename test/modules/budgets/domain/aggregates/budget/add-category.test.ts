@@ -7,6 +7,7 @@ test("Addition of category to budget", () => {
     name: "name",
     description: "des",
     categories: [],
+    members: [],
   });
 
   const testCategory = {

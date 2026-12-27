@@ -1,6 +1,6 @@
-import { UserNotFoundError } from "../errors/auth-failed.error.ts";
-import { LoginPort } from "../ports/inbound/login.port.ts";
-import type { IdentityProviderPort } from "../ports/outbound/identity-provider.port.ts";
+import { UserNotFoundError } from "../../errors/auth-failed.error.ts";
+import { LoginPort } from "../../ports/inbound/login.port.ts";
+import type { IdentityProviderPort } from "../../ports/outbound/identity-provider.port.ts";
 import type { LoginInput } from "./login.input.ts";
 import type { LoginOutput } from "./login.output.ts";
 

@@ -5,6 +5,7 @@ export const budgetWithoutCategoriesTemplate: BudgetAggregateProps = {
   name: "Budget Name",
   description: "Budget description",
   categories: [],
+  members: [],
 };
 
 export const categoryInputTemplate = {

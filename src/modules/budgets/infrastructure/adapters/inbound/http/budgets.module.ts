@@ -2,7 +2,7 @@ import express from "express";
 import { GetBudgetHandler } from "../../../../application/use-cases/get-budget/get-budget.handler.ts";
 import { GetBudgetsHandler } from "../../../../application/use-cases/get-budgets/get-budgets.handler.ts";
 import { RegisterCategoryHandler } from "../../../../application/use-cases/register-category/register-category.handler.ts";
-import { applicationErrorHandler } from "./middleware/error-handler.ts";
+import { budgetStatusByCode } from "./middleware/error-handler.ts";
 import { GetBudgetController } from "./controllers/get-budget.controller.ts";
 import { GetBudgetsController } from "./controllers/get-budgets.controller.ts";
 import { RegisterCategoryController } from "./controllers/register-category.controller.ts";
@@ -19,8 +19,13 @@ import { RegisterExpenseHandler } from "../../../../application/use-cases/regist
 import { RegisterExpenseController } from "./controllers/register-expense.controller.ts";
 import { GetMonthExpensesHandler } from "../../../../application/use-cases/get-months-expenses/get-months-expense.handler.ts";
 import { GetMonthExpensesController } from "./controllers/get-month-expenses.controller.ts";
+import { applicationErrorHandler } from "../../../../../../shared/infrastructure/adapters/inbound/http/middleware/error-handler.ts";
+import { InMemoryIdentityProvider } from "../../../../../auth/infrastructure/adapters/outbound/identity-provider/in-memory-identity.provider.ts";
+import { authGuard } from "../../../../../../shared/infrastructure/adapters/inbound/http/middleware/auth-guard.ts";
 
 export const budgetsRouter = express.Router();
+
+const identityVerifier = new InMemoryIdentityProvider();
 
 const repositories = {
   budgetsRepository: new InMemoryBudgetRepositoryAdapter(),
@@ -71,6 +76,8 @@ export const controllers: ControllersList = {
   ),
 };
 
+budgetsRouter.use(authGuard(identityVerifier));
+
 registerRoutes(budgetsRouter, controllers);
 
-budgetsRouter.use(applicationErrorHandler);
+budgetsRouter.use(applicationErrorHandler(budgetStatusByCode));

@@ -1,8 +1,4 @@
-import { type Request, type Response, type NextFunction } from "express";
-import { DomainError } from "../../../../../../../shared/errors/domain-error.ts";
-import { ApplicationError } from "../../../../../../../shared/errors/application-error.ts";
-
-const statusByCode: Record<string, number> = {
+export const budgetStatusByCode: Record<string, number> = {
   BUDGET_NOT_FOUND: 404,
   CATEGORY_NOT_FOUND: 404,
   EXPENSE_NOT_FOUND: 404,
@@ -20,19 +16,4 @@ const statusByCode: Record<string, number> = {
   INVALID_MONTH_BUDGET_VALUE: 422,
   INVALID_BUDGET_NAME: 422,
   DUPLICATE_BUDGET_MEMBER: 409,
-};
-
-export const applicationErrorHandler = (
-  err: Error,
-  _: Request,
-  res: Response,
-  next: NextFunction,
-) => {
-  if (err instanceof DomainError || err instanceof ApplicationError) {
-    return res.status(statusByCode[err.code] ?? 422).json({
-      code: err.code,
-      message: err.message,
-    });
-  }
-  return next(err);
 };
