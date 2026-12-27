@@ -18,17 +18,19 @@ export class RegisterMonthBudgetHandler extends RegisterMonthBudgetPort {
     this.budgetRepository = budgetRepository;
   }
 
-  async execute(input: RegisterMonthBudgetInput): Promise<void> {
+  async execute(input: RegisterMonthBudgetInput): Promise<string> {
     const budget = await this.budgetRepository.findById(input.budgetId);
+    console.log("budget", budget);
     if (budget == null) {
       throw new BudgetNotFoundError();
     }
-    await this.monthBudgetRepository.add(
-      MonthBudgetAggregate.create({
-        budgetId: input.budgetId,
-        budgetValue: input.budgetValue,
-        date: input.date,
-      }),
-    );
+    const newMonthBudget = MonthBudgetAggregate.create({
+      budgetId: input.budgetId,
+      budgetValue: input.budgetValue,
+      date: input.date,
+    });
+    console.log("se crea el newmonth?", newMonthBudget);
+    await this.monthBudgetRepository.add(newMonthBudget);
+    return newMonthBudget.id;
   }
 }

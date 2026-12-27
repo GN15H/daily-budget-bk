@@ -11,11 +11,15 @@ import type { ControllersList } from "./controllers/controllers.list.ts";
 import { InMemoryBudgetRepositoryAdapter } from "../../outbound/in-memory-budget.repository.ts";
 import { RegisterBudgetController } from "./controllers/register-budget.controller.ts";
 import { RegisterBudgetHandler } from "../../../../application/use-cases/register-budget/register-budget.handler.ts";
+import { RegisterMonthBudgetController } from "./controllers/register-month-budget.controller.ts";
+import { InMemoryMonthBudgetRepositoryAdapter } from "../../outbound/in-memory-month-budget.repository.ts";
+import { RegisterMonthBudgetHandler } from "../../../../application/use-cases/register-month-budget/register-month-budget.handler.ts";
 
 export const budgetsRouter = express.Router();
 
 const repositories = {
   budgetsRepository: new InMemoryBudgetRepositoryAdapter(),
+  monthBudgetsRepository: new InMemoryMonthBudgetRepositoryAdapter(),
 };
 const handlers = {
   getBudgetHandler: new GetBudgetHandler(repositories.budgetsRepository),
@@ -24,6 +28,10 @@ const handlers = {
     repositories.budgetsRepository,
   ),
   registerBudgetHandler: new RegisterBudgetHandler(
+    repositories.budgetsRepository,
+  ),
+  registerMonthBudgetHandler: new RegisterMonthBudgetHandler(
+    repositories.monthBudgetsRepository,
     repositories.budgetsRepository,
   ),
 };
@@ -36,6 +44,9 @@ export const controllers: ControllersList = {
   ),
   registerBudgetController: new RegisterBudgetController(
     handlers.registerBudgetHandler,
+  ),
+  registerMonthBudgetController: new RegisterMonthBudgetController(
+    handlers.registerMonthBudgetHandler,
   ),
 };
 

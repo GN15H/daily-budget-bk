@@ -8,6 +8,10 @@ import {
 } from "./schemas/register-category.dto.ts";
 import { requestBodyValidator } from "./middleware/req-body-validator.ts";
 import { RegisterBudgetReqBodyDto } from "./schemas/register-budget.dto.ts";
+import {
+  RegisterMonthBudgetParamsDto,
+  RegisterMonthBudgetReqBodyDto,
+} from "./schemas/register-month-budget.dto.ts";
 
 export function registerRoutes(
   budgetsRouter: Router,
@@ -29,5 +33,11 @@ export function registerRoutes(
     pathParamsValidator(RegisterCategoryParamsDto),
     requestBodyValidator(RegisterCategoryReqBodyDto),
     controllers.registerCategoryController.handle,
+  );
+  budgetsRouter.post(
+    "/budgets/:budgetId/month-budget",
+    pathParamsValidator(RegisterMonthBudgetParamsDto),
+    requestBodyValidator(RegisterMonthBudgetReqBodyDto),
+    controllers.registerMonthBudgetController.handle,
   );
 }

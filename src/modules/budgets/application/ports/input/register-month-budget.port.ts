@@ -3,5 +3,5 @@ import type { RegisterMonthBudgetInput } from "../../use-cases/register-month-bu
 export abstract class RegisterMonthBudgetPort {
   abstract execute(
     registerMonthBudget: RegisterMonthBudgetInput,
-  ): Promise<void>;
+  ): Promise<string>;
 }
