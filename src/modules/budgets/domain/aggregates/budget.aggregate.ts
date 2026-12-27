@@ -4,6 +4,7 @@ import {
 } from "../entities/budget-member.ts";
 import { Category } from "../entities/category.ts";
 import { BudgetNameError } from "../errors/budget-name.error.ts";
+import { BudgetWriteForbiddenError } from "../errors/budget-write-forbidden.error.ts";
 import { CategoryNameDuplicateError } from "../errors/category-name-duplicate.error.ts";
 import { CategoryNameError } from "../errors/category-name.error.ts";
 import { CategoryNotRelatedError } from "../errors/category-not-related.error.ts";
@@ -58,6 +59,11 @@ export class BudgetAggregate {
       categories: [],
       members: [new BudgetMember({ sub: creatorSub, role: "OWNER" })],
     });
+  }
+
+  assertCanWrite(sub: string): void {
+    const member = this.members.find((m) => m.sub == sub);
+    if (!member?.canWrite()) throw new BudgetWriteForbiddenError();
   }
 
   public hasMember(memberSub: string): boolean {
