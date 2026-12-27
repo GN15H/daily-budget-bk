@@ -1,4 +1,5 @@
 import { Category } from "../entities/category.ts";
+import { BudgetNameError } from "../errors/budget-name.error.ts";
 import { CategoryNameDuplicateError } from "../errors/category-name-duplicate.error.ts";
 import { CategoryNameError } from "../errors/category-name.error.ts";
 import { CategoryNotRelatedError } from "../errors/category-not-related.error.ts";
@@ -26,6 +27,25 @@ export class BudgetAggregate {
     this.name = name;
     this.description = description;
     this.categories = categories;
+  }
+
+  static create({
+    name,
+    description,
+  }: {
+    name: string;
+    description: string;
+  }): BudgetAggregate {
+    if (name.length == 0) {
+      throw new BudgetNameError();
+    }
+
+    return new BudgetAggregate({
+      id: crypto.randomUUID(),
+      name: name,
+      description: description,
+      categories: [],
+    });
   }
 
   public addCategory({

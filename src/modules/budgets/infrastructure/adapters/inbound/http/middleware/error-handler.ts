@@ -18,6 +18,7 @@ const statusByCode: Record<string, number> = {
   INVALID_EXPENSE_TAG: 422,
   INVALID_EXPENSE_VALUE: 422,
   INVALID_MONTH_BUDGET_VALUE: 422,
+  INVALID_BUDGET_NAME: 422,
 };
 
 export const applicationErrorHandler = (

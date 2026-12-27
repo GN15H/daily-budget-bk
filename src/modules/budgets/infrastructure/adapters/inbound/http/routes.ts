@@ -7,6 +7,7 @@ import {
   RegisterCategoryReqBodyDto,
 } from "./schemas/register-category.dto.ts";
 import { requestBodyValidator } from "./middleware/req-body-validator.ts";
+import { RegisterBudgetReqBodyDto } from "./schemas/register-budget.dto.ts";
 
 export function registerRoutes(
   budgetsRouter: Router,
@@ -17,6 +18,11 @@ export function registerRoutes(
     "/budgets/:budgetId",
     pathParamsValidator(GetBudgetParamsDto),
     controllers.getBudgetController.handle,
+  );
+  budgetsRouter.post(
+    "/budgets",
+    requestBodyValidator(RegisterBudgetReqBodyDto),
+    controllers.registerBudgetController.handle,
   );
   budgetsRouter.post(
     "/budgets/:budgetId/categories",

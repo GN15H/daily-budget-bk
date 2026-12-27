@@ -9,6 +9,8 @@ import { RegisterCategoryController } from "./controllers/register-category.cont
 import { registerRoutes } from "./routes.ts";
 import type { ControllersList } from "./controllers/controllers.list.ts";
 import { InMemoryBudgetRepositoryAdapter } from "../../outbound/in-memory-budget.repository.ts";
+import { RegisterBudgetController } from "./controllers/register-budget.controller.ts";
+import { RegisterBudgetHandler } from "../../../../application/use-cases/register-budget/register-budget.handler.ts";
 
 export const budgetsRouter = express.Router();
 
@@ -21,6 +23,9 @@ const handlers = {
   registerCategoryHandler: new RegisterCategoryHandler(
     repositories.budgetsRepository,
   ),
+  registerBudgetHandler: new RegisterBudgetHandler(
+    repositories.budgetsRepository,
+  ),
 };
 
 export const controllers: ControllersList = {
@@ -28,6 +33,9 @@ export const controllers: ControllersList = {
   getBudgetsController: new GetBudgetsController(handlers.getBudgetsHandler),
   registerCategoryController: new RegisterCategoryController(
     handlers.registerCategoryHandler,
+  ),
+  registerBudgetController: new RegisterBudgetController(
+    handlers.registerBudgetHandler,
   ),
 };
 
