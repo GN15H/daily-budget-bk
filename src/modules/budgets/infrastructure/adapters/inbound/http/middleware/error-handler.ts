@@ -1,6 +1,6 @@
 import { type Request, type Response, type NextFunction } from "express";
-import { ApplicationError } from "../../../../../application/application.error.ts";
-import { DomainError } from "../../../../../domain/domain-error.ts";
+import { DomainError } from "../../../../../../../shared/errors/domain-error.ts";
+import { ApplicationError } from "../../../../../../../shared/errors/application-error.ts";
 
 const statusByCode: Record<string, number> = {
   BUDGET_NOT_FOUND: 404,
@@ -19,6 +19,7 @@ const statusByCode: Record<string, number> = {
   INVALID_EXPENSE_VALUE: 422,
   INVALID_MONTH_BUDGET_VALUE: 422,
   INVALID_BUDGET_NAME: 422,
+  DUPLICATE_BUDGET_MEMBER: 409,
 };
 
 export const applicationErrorHandler = (

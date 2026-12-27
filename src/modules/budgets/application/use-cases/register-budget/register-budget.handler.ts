@@ -15,6 +15,7 @@ export class RegisterBudgetHandler extends RegisterBudgetPort {
     const newBudget = BudgetAggregate.create({
       name: input.name,
       description: input.description,
+      creatorSub: input.creatorSub,
     });
     await this.budgetRepository.add(newBudget);
     return newBudget.id;

@@ -1,5 +1,6 @@
 import { BudgetRepositoryPort } from "../../../application/ports/output/budget-repository.port.ts";
 import { BudgetAggregate } from "../../../domain/aggregates/budget.aggregate.ts";
+import { BudgetMember } from "../../../domain/entities/budget-member.ts";
 import { Category } from "../../../domain/entities/category.ts";
 
 export class InMemoryBudgetRepositoryAdapter extends BudgetRepositoryPort {
@@ -13,12 +14,17 @@ export class InMemoryBudgetRepositoryAdapter extends BudgetRepositoryPort {
       name: "cate",
       description: "desc",
     });
+    const member = new BudgetMember({
+      sub: "1",
+      role: "OWNER",
+    });
     this.aggregates = [
       new BudgetAggregate({
         id: "1",
         name: "name",
         categories: [category],
         description: "desc",
+        members: [member],
       }),
     ];
   }

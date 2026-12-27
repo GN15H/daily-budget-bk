@@ -1,14 +1,20 @@
+import {
+  BudgetMember,
+  type BudgetMemberRole,
+} from "../entities/budget-member.ts";
 import { Category } from "../entities/category.ts";
 import { BudgetNameError } from "../errors/budget-name.error.ts";
 import { CategoryNameDuplicateError } from "../errors/category-name-duplicate.error.ts";
 import { CategoryNameError } from "../errors/category-name.error.ts";
 import { CategoryNotRelatedError } from "../errors/category-not-related.error.ts";
+import { DuplicateBudgetMemberError } from "../errors/duplicate-budget-member.error.ts";
 
 export interface BudgetAggregateProps {
   id: string;
   name: string;
   description: string;
   categories: Category[];
+  members: BudgetMember[];
 }
 
 export class BudgetAggregate {
@@ -16,25 +22,30 @@ export class BudgetAggregate {
   public readonly name: string;
   description: string;
   private categories: Category[];
+  private members: BudgetMember[];
 
   constructor({
     id: budgetId,
     name,
     description,
     categories,
+    members,
   }: BudgetAggregateProps) {
     this.id = budgetId;
     this.name = name;
     this.description = description;
     this.categories = categories;
+    this.members = members;
   }
 
   static create({
     name,
     description,
+    creatorSub,
   }: {
     name: string;
     description: string;
+    creatorSub: string;
   }): BudgetAggregate {
     if (name.length == 0) {
       throw new BudgetNameError();
@@ -45,7 +56,16 @@ export class BudgetAggregate {
       name: name,
       description: description,
       categories: [],
+      members: [new BudgetMember({ sub: creatorSub, role: "OWNER" })],
     });
+  }
+
+  public addMember({ sub, role }: { sub: string; role: BudgetMemberRole }) {
+    const duplicateMember = this.members.some((m) => m.sub == sub);
+    if (duplicateMember) {
+      throw new DuplicateBudgetMemberError();
+    }
+    this.members.push(new BudgetMember({ sub: sub, role: role }));
   }
 
   public addCategory({

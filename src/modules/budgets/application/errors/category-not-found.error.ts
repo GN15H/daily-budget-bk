@@ -1,4 +1,4 @@
-import { ApplicationError } from "../application.error.ts";
+import { ApplicationError } from "../../../../shared/errors/application-error.ts";
 
 export class CategoryNotFoundError extends ApplicationError {
   code: string = "CATEGORY_NOT_FOUND";

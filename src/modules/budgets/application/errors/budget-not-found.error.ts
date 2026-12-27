@@ -1,4 +1,4 @@
-import { ApplicationError } from "../application.error.ts";
+import { ApplicationError } from "../../../../shared/errors/application-error.ts";
 
 export class BudgetNotFoundError extends ApplicationError {
   code: string = "BUDGET_NOT_FOUND";

@@ -1,4 +1,4 @@
-import { ApplicationError } from "../application.error.ts";
+import { ApplicationError } from "../../../../shared/errors/application-error.ts";
 
 export class MonthBudgetNotRelatedError extends ApplicationError {
   code: string = "MONTH_BUDGET_NOT_RELATED";
