@@ -79,6 +79,7 @@ export function createBudgetModule({ guard }: { guard: RequestHandler }) {
     ),
     deleteExpenseHandler: new DeleteExpenseHandler(
       repositories.budgetsRepository,
+      repositories.monthBudgetsRepository,
       repositories.expenseRepository,
     ),
   };

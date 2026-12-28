@@ -1,5 +1,6 @@
 import { BudgetNotFoundError } from "../../errors/budget-not-found.error.ts";
 import { MonthBudgetNotFoundError } from "../../errors/month-budget-not-found.error.ts";
+import { MonthBudgetNotRelatedError } from "../../errors/month-budget-not-related.error.ts";
 import { GetMonthExpensesPort } from "../../ports/inbound/get-months-expense.port.ts";
 import type { BudgetRepositoryPort } from "../../ports/outbound/budget-repository.port.ts";
 import type { ExpenseRepositoryPort } from "../../ports/outbound/expense-repository.port.ts";
@@ -26,14 +27,18 @@ export class GetMonthExpensesHandler extends GetMonthExpensesPort {
       this.budgetRepository.findById(input.budgetId),
       this.monthsBudgetRepository.findById(input.monthBudgetId),
     ]);
+    if (monthBudget == null) {
+      throw new MonthBudgetNotFoundError();
+    }
 
     if (!budget?.hasMember(input.memberSub)) {
       throw new BudgetNotFoundError();
     }
 
-    if (monthBudget == null) {
-      throw new MonthBudgetNotFoundError();
+    if (monthBudget.budgetId != budget.id) {
+      throw new MonthBudgetNotRelatedError();
     }
+
     const expenses =
       await this.expenseRepository.getExpenseByMonthBudget(monthBudget);
     return {

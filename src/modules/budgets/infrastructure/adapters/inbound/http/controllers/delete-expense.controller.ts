@@ -10,6 +10,7 @@ export class DeleteExpenseController {
   handle = async (
     req: Request<{
       budgetId: string;
+      monthBudgetId: string;
       expenseId: string;
     }>,
     res: Response,
@@ -17,6 +18,7 @@ export class DeleteExpenseController {
     await this.deleteExpense.execute({
       expenseId: req.params.expenseId,
       budgetId: req.params.budgetId,
+      monthBudgetId: req.params.monthBudgetId,
       memberSub: req.user!.sub,
     });
     res.status(204).send();
