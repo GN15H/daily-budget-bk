@@ -37,13 +37,8 @@ export class InMemoryBudgetRepositoryAdapter extends BudgetRepositoryPort {
     return this.aggregates.filter((m) => m.hasMember(memberSub));
   }
 
-  async findById(
-    id: string,
-    memberSub: string,
-  ): Promise<BudgetAggregate | null> {
-    const budget = this.aggregates.find(
-      (a) => a.id == id && a.hasMember(memberSub),
-    );
+  async findById(id: string): Promise<BudgetAggregate | null> {
+    const budget = this.aggregates.find((a) => a.id == id);
     return budget ?? null;
   }
 

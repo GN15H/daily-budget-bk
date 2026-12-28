@@ -10,7 +10,15 @@ export class YearMonth {
   }
 
   static create(year: number, month: number): YearMonth {
-    if (year < 0 || (month <= 0 && month > 12)) {
+    if (
+      !Number.isInteger(year) ||
+      !Number.isInteger(month) ||
+      Number.isNaN(year) ||
+      Number.isNaN(month) ||
+      year < 0 ||
+      month <= 0 ||
+      month > 12
+    ) {
       throw new InvalidYearMonthError();
     }
     return new YearMonth(year, month);

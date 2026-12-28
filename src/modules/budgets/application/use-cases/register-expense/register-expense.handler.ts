@@ -28,7 +28,7 @@ export class RegisterExpenseHandler extends RegisterExpensePort {
   async execute(input: RegisterExpenseInput): Promise<string> {
     const [monthBudget, budget] = await Promise.all([
       this.monthBudgetRepository.findById(input.monthBudgetId),
-      this.budgetRepository.findById(input.budgetId, input.memberSub),
+      this.budgetRepository.findById(input.budgetId),
     ]);
     if (monthBudget == null) {
       throw new MonthBudgetNotFoundError();

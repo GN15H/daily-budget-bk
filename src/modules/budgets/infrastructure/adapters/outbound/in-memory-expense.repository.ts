@@ -40,7 +40,7 @@ export class InMemoryExpenseRepositoryAdapter extends ExpenseRepositoryPort {
   async getExpenseByMonthBudget(
     monthBudget: MonthBudgetAggregate,
   ): Promise<ExpenseAggregate[]> {
-    return this.expenses.filter((e) => e.monthBudgetId == monthBudget.budgetId);
+    return this.expenses.filter((e) => e.monthBudgetId == monthBudget.id);
   }
 
   printState() {

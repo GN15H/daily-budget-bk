@@ -20,10 +20,7 @@ export class RegisterMonthBudgetHandler extends RegisterMonthBudgetPort {
   }
 
   async execute(input: RegisterMonthBudgetInput): Promise<string> {
-    const budget = await this.budgetRepository.findById(
-      input.budgetId,
-      input.memberSub,
-    );
+    const budget = await this.budgetRepository.findById(input.budgetId);
     if (!budget?.hasMember(input.memberSub)) {
       throw new BudgetNotFoundError();
     }

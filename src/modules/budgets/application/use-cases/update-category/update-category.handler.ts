@@ -12,10 +12,7 @@ export class UpdateCategoryHandler extends UpdateCategoryPort {
   }
 
   public async execute(input: UpdateCategoryInput): Promise<void> {
-    const budget = await this.budgetRepository.findById(
-      input.budgetId,
-      input.memberSub,
-    );
+    const budget = await this.budgetRepository.findById(input.budgetId);
     if (!budget?.hasMember(input.memberSub)) {
       throw new BudgetNotFoundError();
     }

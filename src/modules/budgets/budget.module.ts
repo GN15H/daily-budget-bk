@@ -50,6 +50,7 @@ export function createBudgetModule({ guard }: { guard: RequestHandler }) {
     getMonthExpensesHandler: new GetMonthExpensesHandler(
       repositories.expenseRepository,
       repositories.monthBudgetsRepository,
+      repositories.budgetsRepository,
     ),
   };
 

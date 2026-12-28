@@ -30,7 +30,7 @@ export class UpdateExpenseHandler extends UpdateExpensePort {
     const [expenseToUpdate, monthBudget, budget] = await Promise.all([
       this.expenseRepository.findById(input.id),
       this.monthBudgetRepository.findById(input.monthBudgetId),
-      this.budgetRepository.findById(input.budgetId, input.memberSub),
+      this.budgetRepository.findById(input.budgetId),
     ]);
 
     if (expenseToUpdate == null) {

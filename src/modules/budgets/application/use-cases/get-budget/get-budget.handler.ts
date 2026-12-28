@@ -11,11 +11,8 @@ export class GetBudgetHandler extends GetBudgetPort {
     this.budgetsRepository = budgetsRepository;
   }
   async execute(input: GetBudgetInput): Promise<GetBudgetOutput> {
-    const budget = await this.budgetsRepository.findById(
-      input.id,
-      input.memberSub,
-    );
-    if (!budget) {
+    const budget = await this.budgetsRepository.findById(input.id);
+    if (!budget?.hasMember(input.memberSub)) {
       throw new BudgetNotFoundError();
     }
     return {

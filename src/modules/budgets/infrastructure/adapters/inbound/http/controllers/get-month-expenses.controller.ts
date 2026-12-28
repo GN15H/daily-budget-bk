@@ -7,9 +7,14 @@ export class GetMonthExpensesController {
     this.getMonthExpenses = getMonthExpenses;
   }
 
-  handle = async (req: Request<{ monthBudgetId: string }>, res: Response) => {
+  handle = async (
+    req: Request<{ budgetId: string; monthBudgetId: string }>,
+    res: Response,
+  ) => {
     const data = await this.getMonthExpenses.execute({
       monthBudgetId: req.params.monthBudgetId,
+      budgetId: req.params.budgetId,
+      memberSub: req.user!.sub,
     });
     res.send({
       expenses: data.expenses,

@@ -1,5 +1,7 @@
+import { BudgetNotFoundError } from "../../errors/budget-not-found.error.ts";
 import { MonthBudgetNotFoundError } from "../../errors/month-budget-not-found.error.ts";
 import { GetMonthExpensesPort } from "../../ports/inbound/get-months-expense.port.ts";
+import type { BudgetRepositoryPort } from "../../ports/outbound/budget-repository.port.ts";
 import type { ExpenseRepositoryPort } from "../../ports/outbound/expense-repository.port.ts";
 import type { MonthBudgetRepositoryPort } from "../../ports/outbound/month-budget-repository.port.ts";
 import type { GetMonthsExpenseInput } from "./get-months-expense.input.ts";
@@ -8,18 +10,27 @@ import type { GetMonthsExpenseOutput } from "./get-months-expense.output.ts";
 export class GetMonthExpensesHandler extends GetMonthExpensesPort {
   private readonly expenseRepository: ExpenseRepositoryPort;
   private readonly monthsBudgetRepository: MonthBudgetRepositoryPort;
+  private readonly budgetRepository: BudgetRepositoryPort;
   constructor(
     expenseRepository: ExpenseRepositoryPort,
     monthsBudgetRepository: MonthBudgetRepositoryPort,
+    budgetRepository: BudgetRepositoryPort,
   ) {
     super();
     this.expenseRepository = expenseRepository;
     this.monthsBudgetRepository = monthsBudgetRepository;
+    this.budgetRepository = budgetRepository;
   }
   async execute(input: GetMonthsExpenseInput): Promise<GetMonthsExpenseOutput> {
-    const monthBudget = await this.monthsBudgetRepository.findById(
-      input.monthBudgetId,
-    );
+    const [budget, monthBudget] = await Promise.all([
+      this.budgetRepository.findById(input.budgetId),
+      this.monthsBudgetRepository.findById(input.monthBudgetId),
+    ]);
+
+    if (!budget?.hasMember(input.memberSub)) {
+      throw new BudgetNotFoundError();
+    }
+
     if (monthBudget == null) {
       throw new MonthBudgetNotFoundError();
     }

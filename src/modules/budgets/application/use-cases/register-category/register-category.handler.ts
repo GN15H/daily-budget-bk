@@ -12,10 +12,7 @@ export class RegisterCategoryHandler extends RegisterCategoryPort {
   }
 
   public async execute(input: RegisterCategoryInput): Promise<string> {
-    const budget = await this.budgetRepository.findById(
-      input.budgetId,
-      input.memberSub,
-    );
+    const budget = await this.budgetRepository.findById(input.budgetId);
     if (!budget?.hasMember(input.memberSub)) {
       throw new BudgetNotFoundError();
     }

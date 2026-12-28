@@ -9,7 +9,7 @@ export class RegisterMonthBudgetController {
 
   handle = async (req: Request<{ budgetId: string }>, res: Response) => {
     const budgetId = await this.registerMonthBudget.execute({
-      budgetValue: req.body.budgetValue,
+      budgetValue: req.body.monthValue,
       year: req.body.year,
       month: req.body.month,
       budgetId: req.params.budgetId,

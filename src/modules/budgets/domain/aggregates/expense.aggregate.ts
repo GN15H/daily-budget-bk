@@ -101,7 +101,7 @@ export class ExpenseAggregate {
     if (tag.length == 0) {
       throw new ExpenseTagError();
     }
-    if (value < 0 || Number.isNaN(value) || Number.isFinite(value)) {
+    if (value < 0 || Number.isNaN(value) || !Number.isFinite(value)) {
       throw new ExpenseValueError();
     }
     if (categoryId.length == 0) {
