@@ -16,9 +16,10 @@ export class UpdateCategoryHandler extends UpdateCategoryPort {
       input.budgetId,
       input.memberSub,
     );
-    if (budget == null) {
+    if (!budget?.hasMember(input.memberSub)) {
       throw new BudgetNotFoundError();
     }
+    budget.assertCanWrite(input.memberSub);
 
     budget.updateCategory({
       id: input.id,

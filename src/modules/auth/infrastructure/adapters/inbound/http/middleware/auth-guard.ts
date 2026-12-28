@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
-import type { IdentityVerifierPort } from "../../../../../../modules/auth/application/ports/outbound/identity-verifier.port.ts";
+import type { IdentityVerifierPort } from "../../../../../application/ports/outbound/identity-verifier.port.ts";
 
 export const authGuard = (identityVerifier: IdentityVerifierPort) => {
   return async (req: Request, res: Response, next: NextFunction) => {

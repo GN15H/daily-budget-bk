@@ -1,0 +1,83 @@
+import express, { type RequestHandler } from "express";
+import { applicationErrorHandler } from "../../shared/infrastructure/adapters/inbound/http/middleware/error-handler.ts";
+import { GetBudgetHandler } from "./application/use-cases/get-budget/get-budget.handler.ts";
+import { GetBudgetsHandler } from "./application/use-cases/get-budgets/get-budgets.handler.ts";
+import { GetMonthExpensesHandler } from "./application/use-cases/get-months-expenses/get-months-expense.handler.ts";
+import { RegisterBudgetHandler } from "./application/use-cases/register-budget/register-budget.handler.ts";
+import { RegisterCategoryHandler } from "./application/use-cases/register-category/register-category.handler.ts";
+import { RegisterExpenseHandler } from "./application/use-cases/register-expense/register-expense.handler.ts";
+import { RegisterMonthBudgetHandler } from "./application/use-cases/register-month-budget/register-month-budget.handler.ts";
+import type { ControllersList } from "./infrastructure/adapters/inbound/http/controllers/controllers.list.ts";
+import { GetBudgetController } from "./infrastructure/adapters/inbound/http/controllers/get-budget.controller.ts";
+import { GetBudgetsController } from "./infrastructure/adapters/inbound/http/controllers/get-budgets.controller.ts";
+import { GetMonthExpensesController } from "./infrastructure/adapters/inbound/http/controllers/get-month-expenses.controller.ts";
+import { RegisterBudgetController } from "./infrastructure/adapters/inbound/http/controllers/register-budget.controller.ts";
+import { RegisterCategoryController } from "./infrastructure/adapters/inbound/http/controllers/register-category.controller.ts";
+import { RegisterExpenseController } from "./infrastructure/adapters/inbound/http/controllers/register-expense.controller.ts";
+import { RegisterMonthBudgetController } from "./infrastructure/adapters/inbound/http/controllers/register-month-budget.controller.ts";
+import { budgetStatusByCode } from "./infrastructure/adapters/inbound/http/middleware/error-handler.ts";
+import { registerBudgetRoutes } from "./infrastructure/adapters/inbound/http/routes.ts";
+import { InMemoryBudgetRepositoryAdapter } from "./infrastructure/adapters/outbound/in-memory-budget.repository.ts";
+import { InMemoryExpenseRepositoryAdapter } from "./infrastructure/adapters/outbound/in-memory-expense.repository.ts";
+import { InMemoryMonthBudgetRepositoryAdapter } from "./infrastructure/adapters/outbound/in-memory-month-budget.repository.ts";
+
+export function createBudgetModule({ guard }: { guard: RequestHandler }) {
+  const router = express.Router();
+
+  const repositories = {
+    budgetsRepository: new InMemoryBudgetRepositoryAdapter(),
+    monthBudgetsRepository: new InMemoryMonthBudgetRepositoryAdapter(),
+    expenseRepository: new InMemoryExpenseRepositoryAdapter(),
+  };
+  const handlers = {
+    getBudgetHandler: new GetBudgetHandler(repositories.budgetsRepository),
+    getBudgetsHandler: new GetBudgetsHandler(repositories.budgetsRepository),
+    registerCategoryHandler: new RegisterCategoryHandler(
+      repositories.budgetsRepository,
+    ),
+    registerBudgetHandler: new RegisterBudgetHandler(
+      repositories.budgetsRepository,
+    ),
+    registerMonthBudgetHandler: new RegisterMonthBudgetHandler(
+      repositories.monthBudgetsRepository,
+      repositories.budgetsRepository,
+    ),
+    registerExpenseHandler: new RegisterExpenseHandler(
+      repositories.monthBudgetsRepository,
+      repositories.budgetsRepository,
+      repositories.expenseRepository,
+    ),
+    getMonthExpensesHandler: new GetMonthExpensesHandler(
+      repositories.expenseRepository,
+      repositories.monthBudgetsRepository,
+    ),
+  };
+
+  const controllers: ControllersList = {
+    getBudgetController: new GetBudgetController(handlers.getBudgetHandler),
+    getBudgetsController: new GetBudgetsController(handlers.getBudgetsHandler),
+    getMonthExpenseController: new GetMonthExpensesController(
+      handlers.getMonthExpensesHandler,
+    ),
+    registerCategoryController: new RegisterCategoryController(
+      handlers.registerCategoryHandler,
+    ),
+    registerBudgetController: new RegisterBudgetController(
+      handlers.registerBudgetHandler,
+    ),
+    registerMonthBudgetController: new RegisterMonthBudgetController(
+      handlers.registerMonthBudgetHandler,
+    ),
+    registerExpenseController: new RegisterExpenseController(
+      handlers.registerExpenseHandler,
+    ),
+  };
+
+  router.use(guard);
+
+  registerBudgetRoutes(router, controllers);
+
+  router.use(applicationErrorHandler(budgetStatusByCode));
+
+  return { router };
+}

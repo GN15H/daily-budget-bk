@@ -18,13 +18,17 @@ export class InMemoryBudgetRepositoryAdapter extends BudgetRepositoryPort {
       sub: "1",
       role: "OWNER",
     });
+    const member2 = new BudgetMember({
+      sub: "2",
+      role: "READER",
+    });
     this.aggregates = [
       new BudgetAggregate({
         id: "1",
         name: "name",
         categories: [category],
         description: "desc",
-        members: [member],
+        members: [member, member2],
       }),
     ];
   }

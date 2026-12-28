@@ -9,7 +9,9 @@ import { Category } from "../../../../../../src/modules/budgets/domain/entities/
 test("Update of category", () => {
   const testBudget = new BudgetAggregate(budgetWithoutCategoriesTemplate);
 
-  const addedCategory = testBudget.addCategory(categoryInputTemplate);
+  const addedCategory = testBudget.addCategory({
+    ...categoryInputTemplate,
+  });
   const categoriesAmount = testBudget.getCategories().length;
   const updatedCategory = new Category({
     id: addedCategory.id,
@@ -29,7 +31,9 @@ test("Update of category", () => {
   //Check successfull update
   expect(testBudget.findCategory(updatedCategory.id)).toEqual(updatedCategory);
 
-  const toBeDuplicatedCategory = testBudget.addCategory(categoryInputTemplate);
+  const toBeDuplicatedCategory = testBudget.addCategory({
+    ...categoryInputTemplate,
+  });
   const duplicatedCategory = new Category({
     id: toBeDuplicatedCategory.id,
     name: categoryInputTemplate.name + "updated",

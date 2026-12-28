@@ -1,24 +1,23 @@
-import express from "express";
-import type { Request, Response } from "express";
+import type { Request, Response, Router } from "express";
 import { requestBodyValidator } from "../../../../../../shared/infrastructure/adapters/inbound/http/middleware/req-body-validator.ts";
 import { LoginReqBodyDto } from "./schemas/login.dto.ts";
-import { controllers } from "../../../../auth.module.ts";
-import { authStatusByCode } from "./error-map.ts";
-import { applicationErrorHandler } from "../../../../../../shared/infrastructure/adapters/inbound/http/middleware/error-handler.ts";
 import { InMemoryIdentityProvider } from "../../outbound/identity-provider/in-memory-identity.provider.ts";
+import type { AuthControllers } from "./controllers/controllers-list.ts";
 
-export const authRouter = express.Router();
-const a = new InMemoryIdentityProvider();
+export function registerAuthRoutes(
+  authRouter: Router,
+  controllers: AuthControllers,
+) {
+  const identityProvider = new InMemoryIdentityProvider();
 
-authRouter.post("/", async (req: Request, res: Response) => {
-  await a.verify(req.body.token);
-  res.send(201);
-});
+  authRouter.post("/", async (req: Request, res: Response) => {
+    await identityProvider.verify(req.body.token);
+    res.send(201);
+  });
 
-authRouter.post(
-  "/login",
-  requestBodyValidator(LoginReqBodyDto),
-  controllers.loginController.handle,
-);
-
-authRouter.use(applicationErrorHandler(authStatusByCode));
+  authRouter.post(
+    "/login",
+    requestBodyValidator(LoginReqBodyDto),
+    controllers.loginController.handle,
+  );
+}

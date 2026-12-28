@@ -18,7 +18,7 @@ import { GetMonthExpensesParamsDto } from "./schemas/get-month-expenses.dto.ts";
 import { pathParamsValidator } from "../../../../../../shared/infrastructure/adapters/inbound/http/middleware/path-params-validator.ts";
 import { requestBodyValidator } from "../../../../../../shared/infrastructure/adapters/inbound/http/middleware/req-body-validator.ts";
 
-export function registerRoutes(
+export function registerBudgetRoutes(
   budgetsRouter: Router,
   controllers: ControllersList,
 ) {

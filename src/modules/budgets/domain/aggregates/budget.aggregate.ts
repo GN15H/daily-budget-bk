@@ -1,7 +1,4 @@
-import {
-  BudgetMember,
-  type BudgetMemberRole,
-} from "../entities/budget-member.ts";
+import { BudgetMember } from "../entities/budget-member.ts";
 import { Category } from "../entities/category.ts";
 import { BudgetNameError } from "../errors/budget-name.error.ts";
 import { BudgetWriteForbiddenError } from "../errors/budget-write-forbidden.error.ts";
@@ -61,7 +58,7 @@ export class BudgetAggregate {
     });
   }
 
-  assertCanWrite(sub: string): void {
+  public assertCanWrite(sub: string): void {
     const member = this.members.find((m) => m.sub == sub);
     if (!member?.canWrite()) throw new BudgetWriteForbiddenError();
   }
@@ -70,12 +67,14 @@ export class BudgetAggregate {
     return this.members.some((m) => m.sub == memberSub);
   }
 
-  public addMember({ sub, role }: { sub: string; role: BudgetMemberRole }) {
-    const duplicateMember = this.members.some((m) => m.sub == sub);
+  public addMember({ newMember }: { sub: string; newMember: BudgetMember }) {
+    const duplicateMember = this.members.some((m) => m.sub == newMember.sub);
     if (duplicateMember) {
       throw new DuplicateBudgetMemberError();
     }
-    this.members.push(new BudgetMember({ sub: sub, role: role }));
+    this.members.push(
+      new BudgetMember({ sub: newMember.sub, role: newMember.role }),
+    );
   }
 
   public addCategory({

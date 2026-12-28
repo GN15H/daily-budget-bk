@@ -15,7 +15,7 @@ test("Addition of category to budget", () => {
     description: "descri",
   };
 
-  budget.addCategory(testCategory);
+  budget.addCategory({ ...testCategory });
 
   //Check wether category is successfully added
   expect({
@@ -24,5 +24,5 @@ test("Addition of category to budget", () => {
   }).toEqual(testCategory);
 
   //Check if it does not allow duplicate categories
-  expect(() => budget.addCategory(testCategory)).toThrow();
+  expect(() => budget.addCategory({ ...testCategory })).toThrow();
 });

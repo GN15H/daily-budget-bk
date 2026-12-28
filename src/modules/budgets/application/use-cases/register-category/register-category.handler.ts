@@ -16,11 +16,15 @@ export class RegisterCategoryHandler extends RegisterCategoryPort {
       input.budgetId,
       input.memberSub,
     );
-    if (budget == null) {
+    if (!budget?.hasMember(input.memberSub)) {
       throw new BudgetNotFoundError();
     }
+    budget.assertCanWrite(input.memberSub);
 
-    const addedCategory = budget.addCategory(input);
+    const addedCategory = budget.addCategory({
+      name: input.name,
+      description: input.description,
+    });
 
     await this.budgetRepository.update(budget);
 
