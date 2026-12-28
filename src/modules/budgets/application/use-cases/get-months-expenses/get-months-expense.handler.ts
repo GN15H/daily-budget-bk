@@ -42,7 +42,14 @@ export class GetMonthExpensesHandler extends GetMonthExpensesPort {
     const expenses =
       await this.expenseRepository.getExpenseByMonthBudget(monthBudget);
     return {
-      expenses: expenses,
+      expenses: expenses.map((e) => ({
+        id: e.id,
+        monthBudgetId: e.monthBudgetId,
+        categoryId: e.categoryId,
+        tag: e.tag,
+        value: e.value,
+        date: e.date.toISOString(),
+      })),
     };
   }
 }

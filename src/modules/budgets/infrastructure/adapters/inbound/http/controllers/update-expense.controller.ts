@@ -24,6 +24,6 @@ export class UpdateExpenseController {
       categoryId: req.body.categoryId,
       memberSub: req.user!.sub,
     });
-    res.status(201).send();
+    res.status(204).send();
   };
 }

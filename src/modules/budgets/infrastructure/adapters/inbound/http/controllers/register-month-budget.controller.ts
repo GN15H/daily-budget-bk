@@ -15,8 +15,8 @@ export class RegisterMonthBudgetController {
       budgetId: req.params.budgetId,
       memberSub: req.user!.sub,
     });
-    res.send({
-      budgetId: budgetId,
+    res.status(201).send({
+      monthBudgetId: budgetId,
     });
   };
 }

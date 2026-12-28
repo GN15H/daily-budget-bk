@@ -18,6 +18,6 @@ export class UpdateCategoryController {
       description: req.body.description,
       memberSub: req.user!.sub,
     });
-    res.status(201).send();
+    res.status(204).send();
   };
 }

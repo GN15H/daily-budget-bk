@@ -19,4 +19,5 @@ export const budgetStatusByCode: Record<string, number> = {
   BUDGET_WRITE_FORBIDDEN: 403,
   INVALID_YEAR_MONTH: 422,
   BUDGET_NOT_OWNER: 403,
+  MONTH_BUDGET_DUPLICATE: 409,
 };

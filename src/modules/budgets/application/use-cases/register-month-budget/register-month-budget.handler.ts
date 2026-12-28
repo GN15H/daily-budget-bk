@@ -1,6 +1,7 @@
 import { MonthBudgetAggregate } from "../../../domain/aggregates/month-budget.aggregate.ts";
 import { YearMonth } from "../../../domain/value-objects/year-month.ts";
 import { BudgetNotFoundError } from "../../errors/budget-not-found.error.ts";
+import { MonthBudgetDuplicateError } from "../../errors/month-budget-duplicate.error.ts";
 import { RegisterMonthBudgetPort } from "../../ports/inbound/register-month-budget.port.ts";
 import type { BudgetRepositoryPort } from "../../ports/outbound/budget-repository.port.ts";
 import type { MonthBudgetRepositoryPort } from "../../ports/outbound/month-budget-repository.port.ts";
@@ -20,11 +21,20 @@ export class RegisterMonthBudgetHandler extends RegisterMonthBudgetPort {
   }
 
   async execute(input: RegisterMonthBudgetInput): Promise<string> {
-    const budget = await this.budgetRepository.findById(input.budgetId);
+    const [budget, existentMonthBudget] = await Promise.all([
+      this.budgetRepository.findById(input.budgetId),
+      this.monthBudgetRepository.findByBudgetAndDate(
+        input.budgetId,
+        YearMonth.create(input.year, input.month),
+      ),
+    ]);
     if (!budget?.hasMember(input.memberSub)) {
       throw new BudgetNotFoundError();
     }
     budget.assertCanWrite(input.memberSub);
+    if (existentMonthBudget != null) {
+      throw new MonthBudgetDuplicateError();
+    }
 
     const newMonthBudget = MonthBudgetAggregate.create({
       budgetId: input.budgetId,

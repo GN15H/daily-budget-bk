@@ -16,15 +16,6 @@ export class GetMonthExpensesController {
       budgetId: req.params.budgetId,
       memberSub: req.user!.sub,
     });
-    res.send({
-      expenses: data.expenses.map((m) => ({
-        id: m.id,
-        monthBudgetId: m.monthBudgetId,
-        categoryId: m.categoryId,
-        tag: m.tag,
-        value: m.value,
-        date: m.date.toISOString(),
-      })),
-    });
+    res.send(data);
   };
 }
