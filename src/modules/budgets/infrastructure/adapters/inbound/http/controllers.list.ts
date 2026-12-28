@@ -7,15 +7,19 @@ import type { RegisterBudgetController } from "./controllers/register-budget.con
 import type { RegisterCategoryController } from "./controllers/register-category.controller.ts";
 import type { RegisterExpenseController } from "./controllers/register-expense.controller.ts";
 import type { RegisterMonthBudgetController } from "./controllers/register-month-budget.controller.ts";
+import type { UpdateCategoryController } from "./controllers/update-category.controller.ts";
+import type { UpdateExpenseController } from "./controllers/update-expense.controller.ts";
 
 export type ControllersList = {
   getBudgetController: GetBudgetController;
   getBudgetsController: GetBudgetsController;
   getMonthExpenseController: GetMonthExpensesController;
   getMonthBudgetController: GetMonthBudgetController;
+  addBudgetMemberController: AddBudgetMemberController;
   registerCategoryController: RegisterCategoryController;
   registerBudgetController: RegisterBudgetController;
   registerMonthBudgetController: RegisterMonthBudgetController;
   registerExpenseController: RegisterExpenseController;
-  addBudgetMemberController: AddBudgetMemberController;
+  updateCategoryController: UpdateCategoryController;
+  updateExpenseController: UpdateExpenseController;
 };

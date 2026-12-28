@@ -8,7 +8,6 @@ export class GetMonthBudgetController {
   }
 
   handle = async (req: Request<{ budgetId: string }>, res: Response) => {
-    console.log(req.query.year, req.query.month);
     const data = await this.getMonthBudget.execute({
       budgetId: req.params.budgetId,
       year: Number(req.query.year!),

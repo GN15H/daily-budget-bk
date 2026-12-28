@@ -24,6 +24,10 @@ import { GetMonthBudgetHandler } from "./application/use-cases/get-month-budget/
 import { AddBudgetMemberController } from "./infrastructure/adapters/inbound/http/controllers/add-budget-member.controller.ts";
 import { AddBudgetMemberHandler } from "./application/use-cases/add-budget-member/add-budget-member.handler.ts";
 import type { ControllersList } from "./infrastructure/adapters/inbound/http/controllers.list.ts";
+import { UpdateCategoryController } from "./infrastructure/adapters/inbound/http/controllers/update-category.controller.ts";
+import { UpdateCategoryHandler } from "./application/use-cases/update-category/update-category.handler.ts";
+import { UpdateExpenseController } from "./infrastructure/adapters/inbound/http/controllers/update-expense.controller.ts";
+import { UpdateExpenseHandler } from "./application/use-cases/update-expense/update-expense.handler.ts";
 
 export function createBudgetModule({ guard }: { guard: RequestHandler }) {
   const router = express.Router();
@@ -36,6 +40,18 @@ export function createBudgetModule({ guard }: { guard: RequestHandler }) {
   const handlers = {
     getBudgetHandler: new GetBudgetHandler(repositories.budgetsRepository),
     getBudgetsHandler: new GetBudgetsHandler(repositories.budgetsRepository),
+    getMonthExpensesHandler: new GetMonthExpensesHandler(
+      repositories.expenseRepository,
+      repositories.monthBudgetsRepository,
+      repositories.budgetsRepository,
+    ),
+    getMonthBudgetHandler: new GetMonthBudgetHandler(
+      repositories.monthBudgetsRepository,
+      repositories.budgetsRepository,
+    ),
+    addBudgetMemberHandler: new AddBudgetMemberHandler(
+      repositories.budgetsRepository,
+    ),
     registerCategoryHandler: new RegisterCategoryHandler(
       repositories.budgetsRepository,
     ),
@@ -51,17 +67,13 @@ export function createBudgetModule({ guard }: { guard: RequestHandler }) {
       repositories.budgetsRepository,
       repositories.expenseRepository,
     ),
-    getMonthExpensesHandler: new GetMonthExpensesHandler(
+    updateCategoryHandler: new UpdateCategoryHandler(
+      repositories.budgetsRepository,
+    ),
+    updateExpenseHandler: new UpdateExpenseHandler(
+      repositories.monthBudgetsRepository,
+      repositories.budgetsRepository,
       repositories.expenseRepository,
-      repositories.monthBudgetsRepository,
-      repositories.budgetsRepository,
-    ),
-    getMonthBudgetHandler: new GetMonthBudgetHandler(
-      repositories.monthBudgetsRepository,
-      repositories.budgetsRepository,
-    ),
-    addBudgetMemberHandler: new AddBudgetMemberHandler(
-      repositories.budgetsRepository,
     ),
   };
 
@@ -73,6 +85,9 @@ export function createBudgetModule({ guard }: { guard: RequestHandler }) {
     ),
     getMonthBudgetController: new GetMonthBudgetController(
       handlers.getMonthBudgetHandler,
+    ),
+    addBudgetMemberController: new AddBudgetMemberController(
+      handlers.addBudgetMemberHandler,
     ),
     registerCategoryController: new RegisterCategoryController(
       handlers.registerCategoryHandler,
@@ -86,8 +101,11 @@ export function createBudgetModule({ guard }: { guard: RequestHandler }) {
     registerExpenseController: new RegisterExpenseController(
       handlers.registerExpenseHandler,
     ),
-    addBudgetMemberController: new AddBudgetMemberController(
-      handlers.addBudgetMemberHandler,
+    updateCategoryController: new UpdateCategoryController(
+      handlers.updateCategoryHandler,
+    ),
+    updateExpenseController: new UpdateExpenseController(
+      handlers.updateExpenseHandler,
     ),
   };
 

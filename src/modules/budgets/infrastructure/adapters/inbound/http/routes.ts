@@ -26,6 +26,14 @@ import {
   AddBudgetMemberReqBodyDto,
 } from "./schemas/add-budget-member.dto.ts";
 import type { ControllersList } from "./controllers.list.ts";
+import {
+  UpdateCategoryParamsDto,
+  UpdateCategoryReqBodyDto,
+} from "./schemas/update-category.dto.ts";
+import {
+  UpdateExpenseParamsDto,
+  UpdateExpenseReqBodyDto,
+} from "./schemas/update-expense.dto.ts";
 
 export function registerBudgetRoutes(
   budgetsRouter: Router,
@@ -65,6 +73,12 @@ export function registerBudgetRoutes(
     requestBodyValidator(RegisterCategoryReqBodyDto),
     controllers.registerCategoryController.handle,
   );
+  budgetsRouter.put(
+    "/budgets/:budgetId/categories/:categoryId",
+    pathParamsValidator(UpdateCategoryParamsDto),
+    requestBodyValidator(UpdateCategoryReqBodyDto),
+    controllers.updateCategoryController.handle,
+  );
   budgetsRouter.post(
     "/budgets/:budgetId/month-budgets",
     pathParamsValidator(RegisterMonthBudgetParamsDto),
@@ -76,5 +90,11 @@ export function registerBudgetRoutes(
     pathParamsValidator(RegisterExpenseParamsDto),
     requestBodyValidator(RegisterExpenseReqBodyDto),
     controllers.registerExpenseController.handle,
+  );
+  budgetsRouter.put(
+    "/budgets/:budgetId/month-budgets/:monthBudgetId/expenses/:expenseId",
+    pathParamsValidator(UpdateExpenseParamsDto),
+    requestBodyValidator(UpdateExpenseReqBodyDto),
+    controllers.updateExpenseController.handle,
   );
 }
