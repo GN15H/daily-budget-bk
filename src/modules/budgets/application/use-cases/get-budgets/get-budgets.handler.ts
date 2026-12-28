@@ -1,5 +1,5 @@
-import { GetBudgetsPort } from "../../ports/input/get-budgets.port.ts";
-import type { BudgetRepositoryPort } from "../../ports/output/budget-repository.port.ts";
+import { GetBudgetsPort } from "../../ports/inbound/get-budgets.port.ts";
+import type { BudgetRepositoryPort } from "../../ports/outbound/budget-repository.port.ts";
 import type { GetBudgetsInput } from "./get-budgets.input.ts";
 import type { GetBudgetsOutput } from "./get-budgets.output.ts";
 

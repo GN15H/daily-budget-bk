@@ -3,10 +3,10 @@ import { BudgetNotFoundError } from "../../errors/budget-not-found.error.ts";
 import { CategoryNotFoundError } from "../../errors/category-not-found.error.ts";
 import { MonthBudgetNotFoundError } from "../../errors/month-budget-not-found.error.ts";
 import { MonthBudgetNotRelatedError } from "../../errors/month-budget-not-related.error.ts";
-import { RegisterExpensePort } from "../../ports/input/register-expense.port.ts";
-import type { BudgetRepositoryPort } from "../../ports/output/budget-repository.port.ts";
-import type { ExpenseRepositoryPort } from "../../ports/output/expense-repository.port.ts";
-import type { MonthBudgetRepositoryPort } from "../../ports/output/month-budget-repository.port.ts";
+import { RegisterExpensePort } from "../../ports/inbound/register-expense.port.ts";
+import type { BudgetRepositoryPort } from "../../ports/outbound/budget-repository.port.ts";
+import type { ExpenseRepositoryPort } from "../../ports/outbound/expense-repository.port.ts";
+import type { MonthBudgetRepositoryPort } from "../../ports/outbound/month-budget-repository.port.ts";
 import type { RegisterExpenseInput } from "./register-expense.input.ts";
 
 export class RegisterExpenseHandler extends RegisterExpensePort {

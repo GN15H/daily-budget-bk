@@ -1,5 +1,5 @@
 import { type Request, type Response } from "express";
-import type { RegisterExpensePort } from "../../../../../application/ports/input/register-expense.port.ts";
+import type { RegisterExpensePort } from "../../../../../application/ports/inbound/register-expense.port.ts";
 
 export class RegisterExpenseController {
   private readonly registerExpense: RegisterExpensePort;

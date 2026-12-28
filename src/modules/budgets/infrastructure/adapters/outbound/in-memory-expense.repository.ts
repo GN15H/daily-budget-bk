@@ -1,4 +1,4 @@
-import { ExpenseRepositoryPort } from "../../../application/ports/output/expense-repository.port.ts";
+import { ExpenseRepositoryPort } from "../../../application/ports/outbound/expense-repository.port.ts";
 import { ExpenseAggregate } from "../../../domain/aggregates/expense.aggregate.ts";
 import type { MonthBudgetAggregate } from "../../../domain/aggregates/month-budget.aggregate.ts";
 

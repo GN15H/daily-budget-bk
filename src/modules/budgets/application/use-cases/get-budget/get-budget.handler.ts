@@ -1,6 +1,6 @@
 import { BudgetNotFoundError } from "../../errors/budget-not-found.error.ts";
-import { GetBudgetPort } from "../../ports/input/get-budget.port.ts";
-import type { BudgetRepositoryPort } from "../../ports/output/budget-repository.port.ts";
+import { GetBudgetPort } from "../../ports/inbound/get-budget.port.ts";
+import type { BudgetRepositoryPort } from "../../ports/outbound/budget-repository.port.ts";
 import type { GetBudgetInput } from "./get-budget.input.ts";
 import type { GetBudgetOutput } from "./get-budget.output.ts";
 

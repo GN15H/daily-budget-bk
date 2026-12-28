@@ -1,5 +1,5 @@
 import { type Request, type Response } from "express";
-import type { GetMonthExpensesPort } from "../../../../../application/ports/input/get-months-expense.port.ts";
+import type { GetMonthExpensesPort } from "../../../../../application/ports/inbound/get-months-expense.port.ts";
 
 export class GetMonthExpensesController {
   private readonly getMonthExpenses: GetMonthExpensesPort;

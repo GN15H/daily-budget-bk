@@ -4,10 +4,10 @@ import { ExpenseNotFoundError } from "../../errors/expense-not-found.error.ts";
 import { ExpenseNotRelatedError } from "../../errors/expense-not-related.error.ts";
 import { MonthBudgetNotFoundError } from "../../errors/month-budget-not-found.error.ts";
 import { MonthBudgetNotRelatedError } from "../../errors/month-budget-not-related.error.ts";
-import { UpdateExpensePort } from "../../ports/input/update-expense.port.ts";
-import type { BudgetRepositoryPort } from "../../ports/output/budget-repository.port.ts";
-import type { ExpenseRepositoryPort } from "../../ports/output/expense-repository.port.ts";
-import type { MonthBudgetRepositoryPort } from "../../ports/output/month-budget-repository.port.ts";
+import { UpdateExpensePort } from "../../ports/inbound/update-expense.port.ts";
+import type { BudgetRepositoryPort } from "../../ports/outbound/budget-repository.port.ts";
+import type { ExpenseRepositoryPort } from "../../ports/outbound/expense-repository.port.ts";
+import type { MonthBudgetRepositoryPort } from "../../ports/outbound/month-budget-repository.port.ts";
 import type { UpdateExpenseInput } from "./update-expense.input.ts";
 
 export class UpdateExpenseHandler extends UpdateExpensePort {

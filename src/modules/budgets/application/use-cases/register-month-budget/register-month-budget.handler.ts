@@ -1,8 +1,8 @@
 import { MonthBudgetAggregate } from "../../../domain/aggregates/month-budget.aggregate.ts";
 import { BudgetNotFoundError } from "../../errors/budget-not-found.error.ts";
-import { RegisterMonthBudgetPort } from "../../ports/input/register-month-budget.port.ts";
-import type { BudgetRepositoryPort } from "../../ports/output/budget-repository.port.ts";
-import type { MonthBudgetRepositoryPort } from "../../ports/output/month-budget-repository.port.ts";
+import { RegisterMonthBudgetPort } from "../../ports/inbound/register-month-budget.port.ts";
+import type { BudgetRepositoryPort } from "../../ports/outbound/budget-repository.port.ts";
+import type { MonthBudgetRepositoryPort } from "../../ports/outbound/month-budget-repository.port.ts";
 import type { RegisterMonthBudgetInput } from "./register-month-budget.input.ts";
 
 export class RegisterMonthBudgetHandler extends RegisterMonthBudgetPort {

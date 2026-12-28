@@ -1,5 +1,5 @@
-import type { RegisterCategoryPort } from "../../../../../application/ports/input/register-category.port.ts";
 import { type Request, type Response } from "express";
+import type { RegisterCategoryPort } from "../../../../../application/ports/inbound/register-category.port.ts";
 
 export class RegisterCategoryController {
   private readonly registerCategory: RegisterCategoryPort;
