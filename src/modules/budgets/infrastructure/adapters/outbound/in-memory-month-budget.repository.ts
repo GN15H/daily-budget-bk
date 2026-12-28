@@ -50,6 +50,17 @@ export class InMemoryMonthBudgetRepositoryAdapter extends MonthBudgetRepositoryP
     }
   }
 
+  async findByBudgetAndDate(
+    budgetId: string,
+    yearMonth: YearMonth,
+  ): Promise<MonthBudgetAggregate | null> {
+    return (
+      this.aggregates.find(
+        (a) => a.budgetId == budgetId && a.yearMonth.equals(yearMonth),
+      ) ?? null
+    );
+  }
+
   printCategoryState() {
     this.aggregates.forEach((a) => console.log(a));
   }

@@ -20,6 +20,8 @@ import { registerBudgetRoutes } from "./infrastructure/adapters/inbound/http/rou
 import { InMemoryBudgetRepositoryAdapter } from "./infrastructure/adapters/outbound/in-memory-budget.repository.ts";
 import { InMemoryExpenseRepositoryAdapter } from "./infrastructure/adapters/outbound/in-memory-expense.repository.ts";
 import { InMemoryMonthBudgetRepositoryAdapter } from "./infrastructure/adapters/outbound/in-memory-month-budget.repository.ts";
+import { GetMonthBudgetController } from "./infrastructure/adapters/inbound/http/controllers/get-month-budget.controller.ts";
+import { GetMonthBudgetHandler } from "./application/use-cases/get-month-budget/get-month-budget.handler.ts";
 
 export function createBudgetModule({ guard }: { guard: RequestHandler }) {
   const router = express.Router();
@@ -52,6 +54,10 @@ export function createBudgetModule({ guard }: { guard: RequestHandler }) {
       repositories.monthBudgetsRepository,
       repositories.budgetsRepository,
     ),
+    getMonthBudgetHandler: new GetMonthBudgetHandler(
+      repositories.monthBudgetsRepository,
+      repositories.budgetsRepository,
+    ),
   };
 
   const controllers: ControllersList = {
@@ -59,6 +65,9 @@ export function createBudgetModule({ guard }: { guard: RequestHandler }) {
     getBudgetsController: new GetBudgetsController(handlers.getBudgetsHandler),
     getMonthExpenseController: new GetMonthExpensesController(
       handlers.getMonthExpensesHandler,
+    ),
+    getMonthBudgetController: new GetMonthBudgetController(
+      handlers.getMonthBudgetHandler,
     ),
     registerCategoryController: new RegisterCategoryController(
       handlers.registerCategoryHandler,

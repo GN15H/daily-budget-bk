@@ -17,6 +17,11 @@ import {
 import { GetMonthExpensesParamsDto } from "./schemas/get-month-expenses.dto.ts";
 import { pathParamsValidator } from "../../../../../../shared/infrastructure/adapters/inbound/http/middleware/path-params-validator.ts";
 import { requestBodyValidator } from "../../../../../../shared/infrastructure/adapters/inbound/http/middleware/req-body-validator.ts";
+import {
+  GetMonthBudgetParamsDto,
+  GetMonthBudgetQueryDto,
+} from "./schemas/get-month-budget.dto.ts";
+import { queryParamsValidator } from "../../../../../../shared/infrastructure/adapters/inbound/http/middleware/query-params-validator.ts";
 
 export function registerBudgetRoutes(
   budgetsRouter: Router,
@@ -29,9 +34,15 @@ export function registerBudgetRoutes(
     controllers.getBudgetController.handle,
   );
   budgetsRouter.get(
-    "/month-budgets/:monthBudgetId/expenses",
+    "/budgets/:budgetId/month-budgets/:monthBudgetId/expenses",
     pathParamsValidator(GetMonthExpensesParamsDto),
     controllers.getMonthExpenseController.handle,
+  );
+  budgetsRouter.get(
+    "/budgets/:budgetId/month-budgets",
+    pathParamsValidator(GetMonthBudgetParamsDto),
+    queryParamsValidator(GetMonthBudgetQueryDto),
+    controllers.getMonthBudgetController.handle,
   );
   budgetsRouter.post(
     "/budgets",
