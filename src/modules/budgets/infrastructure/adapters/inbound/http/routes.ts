@@ -34,6 +34,7 @@ import {
   UpdateExpenseParamsDto,
   UpdateExpenseReqBodyDto,
 } from "./schemas/update-expense.dto.ts";
+import { DeleteExpenseParamsDto } from "./schemas/delete-expense.dto.ts";
 
 export function registerBudgetRoutes(
   budgetsRouter: Router,
@@ -96,5 +97,10 @@ export function registerBudgetRoutes(
     pathParamsValidator(UpdateExpenseParamsDto),
     requestBodyValidator(UpdateExpenseReqBodyDto),
     controllers.updateExpenseController.handle,
+  );
+  budgetsRouter.delete(
+    "/budgets/:budgetId/expenses/:expenseId",
+    pathParamsValidator(DeleteExpenseParamsDto),
+    controllers.deleteExpenseController.handle,
   );
 }

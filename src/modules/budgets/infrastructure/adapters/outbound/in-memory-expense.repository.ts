@@ -28,13 +28,13 @@ export class InMemoryExpenseRepositoryAdapter extends ExpenseRepositoryPort {
   }
 
   async delete(expenseId: string): Promise<void> {
-    const expenseToUpdateIdx = this.expenses.findIndex(
+    const expenseToDeleteIdx = this.expenses.findIndex(
       (e) => e.id == expenseId,
     );
-    if (expenseToUpdateIdx == -1) {
+    if (expenseToDeleteIdx == -1) {
       throw new Error("Expense to delete does not exist");
     }
-    this.expenses.splice(expenseToUpdateIdx, 1);
+    this.expenses.splice(expenseToDeleteIdx, 1);
   }
 
   async getExpenseByMonthBudget(

@@ -28,6 +28,8 @@ import { UpdateCategoryController } from "./infrastructure/adapters/inbound/http
 import { UpdateCategoryHandler } from "./application/use-cases/update-category/update-category.handler.ts";
 import { UpdateExpenseController } from "./infrastructure/adapters/inbound/http/controllers/update-expense.controller.ts";
 import { UpdateExpenseHandler } from "./application/use-cases/update-expense/update-expense.handler.ts";
+import { DeleteExpenseController } from "./infrastructure/adapters/inbound/http/controllers/delete-expense.controller.ts";
+import { DeleteExpenseHandler } from "./application/use-cases/delete-expense/delete-expense.handler.ts";
 
 export function createBudgetModule({ guard }: { guard: RequestHandler }) {
   const router = express.Router();
@@ -75,6 +77,10 @@ export function createBudgetModule({ guard }: { guard: RequestHandler }) {
       repositories.budgetsRepository,
       repositories.expenseRepository,
     ),
+    deleteExpenseHandler: new DeleteExpenseHandler(
+      repositories.budgetsRepository,
+      repositories.expenseRepository,
+    ),
   };
 
   const controllers: ControllersList = {
@@ -106,6 +112,9 @@ export function createBudgetModule({ guard }: { guard: RequestHandler }) {
     ),
     updateExpenseController: new UpdateExpenseController(
       handlers.updateExpenseHandler,
+    ),
+    deleteExpenseController: new DeleteExpenseController(
+      handlers.deleteExpenseHandler,
     ),
   };
 

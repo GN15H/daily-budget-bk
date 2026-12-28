@@ -1,4 +1,5 @@
 import type { AddBudgetMemberController } from "./controllers/add-budget-member.controller.ts";
+import type { DeleteExpenseController } from "./controllers/delete-expense.controller.ts";
 import type { GetBudgetController } from "./controllers/get-budget.controller.ts";
 import type { GetBudgetsController } from "./controllers/get-budgets.controller.ts";
 import type { GetMonthBudgetController } from "./controllers/get-month-budget.controller.ts";
@@ -22,4 +23,5 @@ export type ControllersList = {
   registerExpenseController: RegisterExpenseController;
   updateCategoryController: UpdateCategoryController;
   updateExpenseController: UpdateExpenseController;
+  deleteExpenseController: DeleteExpenseController;
 };
