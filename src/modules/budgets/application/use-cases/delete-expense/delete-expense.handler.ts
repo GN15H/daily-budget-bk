@@ -30,16 +30,17 @@ export class DeleteExpenseHandler extends DeleteExpensePort {
       this.monthBudgetRepository.findById(input.monthBudgetId),
       this.expenseRepository.findById(input.expenseId),
     ]);
-    if (expense == null) {
-      throw new ExpenseNotFoundError();
-    }
-    if (monthBudget == null) {
-      throw new MonthBudgetNotFoundError();
-    }
     if (!budget?.hasMember(input.memberSub)) {
       throw new BudgetNotFoundError();
     }
     budget.assertCanWrite(input.memberSub);
+
+    if (monthBudget == null) {
+      throw new MonthBudgetNotFoundError();
+    }
+    if (expense == null) {
+      throw new ExpenseNotFoundError();
+    }
 
     if (expense.monthBudgetId != monthBudget.id) {
       throw new ExpenseNotRelatedError();

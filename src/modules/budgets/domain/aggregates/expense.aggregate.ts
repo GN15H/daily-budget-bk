@@ -72,7 +72,7 @@ export class ExpenseAggregate {
     if (tag.length == 0) {
       throw new ExpenseTagError();
     }
-    if (value < 0 || Number.isNaN(value)) {
+    if (ExpenseAggregate.validateValue(value)) {
       throw new ExpenseValueError();
     }
     if (categoryId.length == 0) {
@@ -89,6 +89,10 @@ export class ExpenseAggregate {
     });
   }
 
+  static validateValue(value: number): boolean {
+    return value < 0 || Number.isNaN(value) || !Number.isFinite(value);
+  }
+
   update({
     tag,
     value,
@@ -101,7 +105,7 @@ export class ExpenseAggregate {
     if (tag.length == 0) {
       throw new ExpenseTagError();
     }
-    if (value < 0 || Number.isNaN(value) || !Number.isFinite(value)) {
+    if (ExpenseAggregate.validateValue(value)) {
       throw new ExpenseValueError();
     }
     if (categoryId.length == 0) {

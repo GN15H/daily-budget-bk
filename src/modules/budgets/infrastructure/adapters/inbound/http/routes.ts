@@ -99,7 +99,7 @@ export function registerBudgetRoutes(
     controllers.updateExpenseController.handle,
   );
   budgetsRouter.delete(
-    "/budgets/:budgetId/expenses/:expenseId",
+    "/budgets/:budgetId/month-budgets/:monthBudgetId/expenses/:expenseId",
     pathParamsValidator(DeleteExpenseParamsDto),
     controllers.deleteExpenseController.handle,
   );

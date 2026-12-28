@@ -27,12 +27,11 @@ export class GetMonthExpensesHandler extends GetMonthExpensesPort {
       this.budgetRepository.findById(input.budgetId),
       this.monthsBudgetRepository.findById(input.monthBudgetId),
     ]);
-    if (monthBudget == null) {
-      throw new MonthBudgetNotFoundError();
-    }
-
     if (!budget?.hasMember(input.memberSub)) {
       throw new BudgetNotFoundError();
+    }
+    if (monthBudget == null) {
+      throw new MonthBudgetNotFoundError();
     }
 
     if (monthBudget.budgetId != budget.id) {
