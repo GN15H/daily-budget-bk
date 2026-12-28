@@ -1,4 +1,5 @@
 import { MonthBudgetAggregate } from "../../../domain/aggregates/month-budget.aggregate.ts";
+import { YearMonth } from "../../../domain/value-objects/year-month.ts";
 import { BudgetNotFoundError } from "../../errors/budget-not-found.error.ts";
 import { RegisterMonthBudgetPort } from "../../ports/inbound/register-month-budget.port.ts";
 import type { BudgetRepositoryPort } from "../../ports/outbound/budget-repository.port.ts";
@@ -31,7 +32,7 @@ export class RegisterMonthBudgetHandler extends RegisterMonthBudgetPort {
     const newMonthBudget = MonthBudgetAggregate.create({
       budgetId: input.budgetId,
       budgetValue: input.budgetValue,
-      date: input.date,
+      yearMonth: YearMonth.create(input.year, input.month),
     });
     await this.monthBudgetRepository.add(newMonthBudget);
     return newMonthBudget.id;

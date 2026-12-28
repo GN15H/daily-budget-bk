@@ -51,7 +51,7 @@ export function registerBudgetRoutes(
     controllers.registerMonthBudgetController.handle,
   );
   budgetsRouter.post(
-    "/budgets/:budgetId/month-budgets/:monthBudgetId/categories/:categoryId/expenses",
+    "/budgets/:budgetId/month-budgets/:monthBudgetId/expenses",
     pathParamsValidator(RegisterExpenseParamsDto),
     requestBodyValidator(RegisterExpenseReqBodyDto),
     controllers.registerExpenseController.handle,

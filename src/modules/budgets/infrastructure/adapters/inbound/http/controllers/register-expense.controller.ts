@@ -11,14 +11,13 @@ export class RegisterExpenseController {
     req: Request<{
       budgetId: string;
       monthBudgetId: string;
-      categoryId: string;
     }>,
     res: Response,
   ) => {
     const expenseId = await this.registerExpense.execute({
       budgetId: req.params.budgetId,
       monthBudgetId: req.params.monthBudgetId,
-      categoryId: req.params.categoryId,
+      categoryId: req.body.categoryId,
       tag: req.body.tag,
       value: req.body.value,
       date: new Date(req.body.year, req.body.month - 1, req.body.day),

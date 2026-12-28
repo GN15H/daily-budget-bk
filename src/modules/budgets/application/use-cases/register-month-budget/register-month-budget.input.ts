@@ -1,6 +1,7 @@
 export interface RegisterMonthBudgetInput {
   budgetValue: number;
-  date: Date;
+  year: number;
+  month: number;
   budgetId: string;
   memberSub: string;
 }

@@ -17,4 +17,5 @@ export const budgetStatusByCode: Record<string, number> = {
   INVALID_BUDGET_NAME: 422,
   DUPLICATE_BUDGET_MEMBER: 409,
   BUDGET_WRITE_FORBIDDEN: 403,
+  INVALID_YEAR_MONTH: 422,
 };

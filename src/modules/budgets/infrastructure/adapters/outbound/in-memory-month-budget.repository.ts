@@ -1,5 +1,6 @@
 import { MonthBudgetRepositoryPort } from "../../../application/ports/outbound/month-budget-repository.port.ts";
 import { MonthBudgetAggregate } from "../../../domain/aggregates/month-budget.aggregate.ts";
+import { YearMonth } from "../../../domain/value-objects/year-month.ts";
 
 export class InMemoryMonthBudgetRepositoryAdapter extends MonthBudgetRepositoryPort {
   private aggregates: MonthBudgetAggregate[];
@@ -10,7 +11,7 @@ export class InMemoryMonthBudgetRepositoryAdapter extends MonthBudgetRepositoryP
       new MonthBudgetAggregate({
         id: "1",
         budgetId: "1",
-        date: new Date(),
+        yearMonth: YearMonth.create(2026, 12),
         budgetValue: 4000,
       }),
     ];
@@ -27,8 +28,7 @@ export class InMemoryMonthBudgetRepositoryAdapter extends MonthBudgetRepositoryP
     const idx = this.aggregates.findIndex(
       (a) =>
         a.budgetId == monthBudget.budgetId &&
-        monthBudget.date.getFullYear() == a.date.getFullYear() &&
-        monthBudget.date.getMonth() == a.date.getMonth(),
+        monthBudget.yearMonth.equals(a.yearMonth),
     );
     if (idx == -1) {
       throw new Error("Budget does not exist");
@@ -41,8 +41,7 @@ export class InMemoryMonthBudgetRepositoryAdapter extends MonthBudgetRepositoryP
     const idx = this.aggregates.findIndex(
       (a) =>
         a.budgetId == monthBudget.budgetId &&
-        monthBudget.date.getFullYear() == a.date.getFullYear() &&
-        monthBudget.date.getMonth() == a.date.getMonth(),
+        monthBudget.yearMonth.equals(a.yearMonth),
     );
     if (idx == -1) {
       this.aggregates.push(monthBudget);

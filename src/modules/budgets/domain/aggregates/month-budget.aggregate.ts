@@ -1,27 +1,28 @@
 import { MonthBudgetValueError } from "../errors/month-budget-value.error.ts";
+import type { YearMonth } from "../value-objects/year-month.ts";
 
 export interface MonthBudgetAggregateProps {
   id: string;
   budgetId: string;
-  date: Date;
+  yearMonth: YearMonth;
   budgetValue: number;
 }
 
 export class MonthBudgetAggregate {
   public readonly id: string;
   public readonly budgetId: string;
-  public readonly date: Date;
+  public readonly yearMonth: YearMonth;
   private _budgetValue: number;
 
   constructor({
     id: monthBudgetId,
     budgetId,
-    date,
+    yearMonth,
     budgetValue,
   }: MonthBudgetAggregateProps) {
     this.id = monthBudgetId;
     this.budgetId = budgetId;
-    this.date = date;
+    this.yearMonth = yearMonth;
     this._budgetValue = budgetValue;
   }
 
@@ -30,12 +31,12 @@ export class MonthBudgetAggregate {
   }
 
   static create({
-    date,
+    yearMonth,
     budgetValue,
     budgetId,
   }: {
     budgetId: string;
-    date: Date;
+    yearMonth: YearMonth;
     budgetValue: number;
   }): MonthBudgetAggregate {
     if (budgetValue <= 0 || Number.isNaN(budgetValue)) {
@@ -44,7 +45,7 @@ export class MonthBudgetAggregate {
     return new MonthBudgetAggregate({
       id: crypto.randomUUID(),
       budgetId,
-      date,
+      yearMonth,
       budgetValue,
     });
   }
