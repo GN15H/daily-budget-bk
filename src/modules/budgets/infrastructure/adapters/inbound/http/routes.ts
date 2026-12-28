@@ -1,5 +1,4 @@
 import type { Router } from "express";
-import type { ControllersList } from "./controllers/controllers.list.ts";
 import { GetBudgetParamsDto } from "./schemas/get-budget.dto.ts";
 import {
   RegisterCategoryParamsDto,
@@ -22,6 +21,11 @@ import {
   GetMonthBudgetQueryDto,
 } from "./schemas/get-month-budget.dto.ts";
 import { queryParamsValidator } from "../../../../../../shared/infrastructure/adapters/inbound/http/middleware/query-params-validator.ts";
+import {
+  AddBudgetMemberParamsDto,
+  AddBudgetMemberReqBodyDto,
+} from "./schemas/add-budget-member.dto.ts";
+import type { ControllersList } from "./controllers.list.ts";
 
 export function registerBudgetRoutes(
   budgetsRouter: Router,
@@ -48,6 +52,12 @@ export function registerBudgetRoutes(
     "/budgets",
     requestBodyValidator(RegisterBudgetReqBodyDto),
     controllers.registerBudgetController.handle,
+  );
+  budgetsRouter.post(
+    "/budgets/:budgetId/members",
+    pathParamsValidator(AddBudgetMemberParamsDto),
+    requestBodyValidator(AddBudgetMemberReqBodyDto),
+    controllers.addBudgetMemberController.handle,
   );
   budgetsRouter.post(
     "/budgets/:budgetId/categories",

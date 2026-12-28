@@ -18,6 +18,13 @@ export class LoginHandler extends LoginPort {
     if (payload == null) {
       throw new UserNotFoundError();
     }
-    return payload;
+    return {
+      ...payload,
+      user: {
+        sub: payload.user.sub,
+        name: payload.user.name,
+        email: payload.user.email,
+      },
+    };
   }
 }

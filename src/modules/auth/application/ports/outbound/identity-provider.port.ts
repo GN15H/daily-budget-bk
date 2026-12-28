@@ -1,6 +1,8 @@
+import type { IdentityProviderOutput } from "./identity-provider.output.ts";
+
 export abstract class IdentityProviderPort {
   abstract authenticate(
     email: string,
     password: string,
-  ): Promise<{ accessToken: string; refreshToken?: string } | null>;
+  ): Promise<IdentityProviderOutput | null>;
 }

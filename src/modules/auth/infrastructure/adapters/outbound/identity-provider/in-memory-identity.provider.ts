@@ -2,6 +2,7 @@ import jwt from "jsonwebtoken";
 import { IdentityProviderPort } from "../../../../application/ports/outbound/identity-provider.port.ts";
 import { User } from "../../../../domain/entities/user.ts";
 import type { IdentityVerifierPort } from "../../../../application/ports/outbound/identity-verifier.port.ts";
+import type { IdentityProviderOutput } from "../../../../application/ports/outbound/identity-provider.output.ts";
 
 export class InMemoryIdentityProvider
   extends IdentityProviderPort
@@ -20,7 +21,7 @@ export class InMemoryIdentityProvider
       }),
       new User({
         sub: "2",
-        name: "nicksote",
+        name: "cocsote",
         email: "coc@gmail.com",
       }),
     ];
@@ -32,7 +33,7 @@ export class InMemoryIdentityProvider
   async authenticate(
     email: string,
     password: string,
-  ): Promise<{ accessToken: string; refreshToken?: string } | null> {
+  ): Promise<IdentityProviderOutput | null> {
     const userSub =
       this.userHashes.find((u) => u.email == email && u.hash == password)
         ?.sub ?? null;
@@ -44,7 +45,10 @@ export class InMemoryIdentityProvider
       { sub: user.sub, name: user.name, email: user.email },
       this.JWT_SECRET,
     );
-    return { accessToken: accessToken };
+    return {
+      user: { sub: user.sub, name: user.name, email: user.email },
+      accessToken: accessToken,
+    };
   }
 
   async verify(token: string): Promise<User | null> {

@@ -16,4 +16,8 @@ export class BudgetMember {
   canWrite(): boolean {
     return this.role === "OWNER" || this.role === "WRITER";
   }
+
+  isOwner(): boolean {
+    return this.role === "OWNER";
+  }
 }

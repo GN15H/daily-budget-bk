@@ -4,6 +4,7 @@ import {
 } from "../entities/budget-member.ts";
 import { Category } from "../entities/category.ts";
 import { BudgetNameError } from "../errors/budget-name.error.ts";
+import { BudgetNotOwnerError } from "../errors/budget-not-owner.error.ts";
 import { BudgetWriteForbiddenError } from "../errors/budget-write-forbidden.error.ts";
 import { CategoryNameDuplicateError } from "../errors/category-name-duplicate.error.ts";
 import { CategoryNameError } from "../errors/category-name.error.ts";
@@ -64,6 +65,11 @@ export class BudgetAggregate {
   public assertCanWrite(sub: string): void {
     const member = this.members.find((m) => m.sub == sub);
     if (!member?.canWrite()) throw new BudgetWriteForbiddenError();
+  }
+
+  public assertIsOwner(sub: string): void {
+    const member = this.members.find((m) => m.sub == sub);
+    if (!member?.isOwner()) throw new BudgetNotOwnerError();
   }
 
   public hasMember(memberSub: string): boolean {

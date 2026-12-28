@@ -7,7 +7,6 @@ import { RegisterBudgetHandler } from "./application/use-cases/register-budget/r
 import { RegisterCategoryHandler } from "./application/use-cases/register-category/register-category.handler.ts";
 import { RegisterExpenseHandler } from "./application/use-cases/register-expense/register-expense.handler.ts";
 import { RegisterMonthBudgetHandler } from "./application/use-cases/register-month-budget/register-month-budget.handler.ts";
-import type { ControllersList } from "./infrastructure/adapters/inbound/http/controllers/controllers.list.ts";
 import { GetBudgetController } from "./infrastructure/adapters/inbound/http/controllers/get-budget.controller.ts";
 import { GetBudgetsController } from "./infrastructure/adapters/inbound/http/controllers/get-budgets.controller.ts";
 import { GetMonthExpensesController } from "./infrastructure/adapters/inbound/http/controllers/get-month-expenses.controller.ts";
@@ -22,6 +21,9 @@ import { InMemoryExpenseRepositoryAdapter } from "./infrastructure/adapters/outb
 import { InMemoryMonthBudgetRepositoryAdapter } from "./infrastructure/adapters/outbound/in-memory-month-budget.repository.ts";
 import { GetMonthBudgetController } from "./infrastructure/adapters/inbound/http/controllers/get-month-budget.controller.ts";
 import { GetMonthBudgetHandler } from "./application/use-cases/get-month-budget/get-month-budget.handler.ts";
+import { AddBudgetMemberController } from "./infrastructure/adapters/inbound/http/controllers/add-budget-member.controller.ts";
+import { AddBudgetMemberHandler } from "./application/use-cases/add-budget-member/add-budget-member.handler.ts";
+import type { ControllersList } from "./infrastructure/adapters/inbound/http/controllers.list.ts";
 
 export function createBudgetModule({ guard }: { guard: RequestHandler }) {
   const router = express.Router();
@@ -58,6 +60,9 @@ export function createBudgetModule({ guard }: { guard: RequestHandler }) {
       repositories.monthBudgetsRepository,
       repositories.budgetsRepository,
     ),
+    addBudgetMemberHandler: new AddBudgetMemberHandler(
+      repositories.budgetsRepository,
+    ),
   };
 
   const controllers: ControllersList = {
@@ -80,6 +85,9 @@ export function createBudgetModule({ guard }: { guard: RequestHandler }) {
     ),
     registerExpenseController: new RegisterExpenseController(
       handlers.registerExpenseHandler,
+    ),
+    addBudgetMemberController: new AddBudgetMemberController(
+      handlers.addBudgetMemberHandler,
     ),
   };
 
