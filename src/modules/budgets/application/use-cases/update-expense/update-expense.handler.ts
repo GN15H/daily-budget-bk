@@ -27,25 +27,23 @@ export class UpdateExpenseHandler extends UpdateExpensePort {
   }
 
   async execute(input: UpdateExpenseInput): Promise<void> {
-    const expenseToUpdate = await this.expenseRepository.findById(input.id);
+    const [expenseToUpdate, monthBudget, budget] = await Promise.all([
+      this.expenseRepository.findById(input.id),
+      this.monthBudgetRepository.findById(input.monthBudgetId),
+      this.budgetRepository.findById(input.budgetId, input.memberSub),
+    ]);
+
     if (expenseToUpdate == null) {
       throw new ExpenseNotFoundError();
     }
-
-    const monthBudget = await this.monthBudgetRepository.findById(
-      input.monthBudgetId,
-    );
     if (monthBudget == null) {
       throw new MonthBudgetNotFoundError();
     }
-
-    const budget = await this.budgetRepository.findById(
-      input.budgetId,
-      input.memberSub,
-    );
-    if (!budget) {
+    if (!budget?.hasMember(input.memberSub)) {
       throw new BudgetNotFoundError();
     }
+    budget.assertCanWrite(input.memberSub);
+
     if (expenseToUpdate.monthBudgetId != monthBudget.id) {
       throw new ExpenseNotRelatedError();
     }

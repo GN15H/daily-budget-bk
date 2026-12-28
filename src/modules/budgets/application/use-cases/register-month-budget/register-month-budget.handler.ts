@@ -23,9 +23,11 @@ export class RegisterMonthBudgetHandler extends RegisterMonthBudgetPort {
       input.budgetId,
       input.memberSub,
     );
-    if (budget == null) {
+    if (!budget?.hasMember(input.memberSub)) {
       throw new BudgetNotFoundError();
     }
+    budget.assertCanWrite(input.memberSub);
+
     const newMonthBudget = MonthBudgetAggregate.create({
       budgetId: input.budgetId,
       budgetValue: input.budgetValue,

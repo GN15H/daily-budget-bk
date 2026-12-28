@@ -26,21 +26,18 @@ export class RegisterExpenseHandler extends RegisterExpensePort {
   }
 
   async execute(input: RegisterExpenseInput): Promise<string> {
-    const monthBudget = await this.monthBudgetRepository.findById(
-      input.monthBudgetId,
-    );
+    const [monthBudget, budget] = await Promise.all([
+      this.monthBudgetRepository.findById(input.monthBudgetId),
+      this.budgetRepository.findById(input.budgetId, input.memberSub),
+    ]);
     if (monthBudget == null) {
       throw new MonthBudgetNotFoundError();
     }
-
-    const budget = await this.budgetRepository.findById(
-      input.budgetId,
-      input.memberSub,
-    );
-
-    if (budget == null) {
+    if (!budget?.hasMember(input.memberSub)) {
       throw new BudgetNotFoundError();
     }
+    budget.assertCanWrite(input.memberSub);
+
     if (monthBudget.budgetId != budget.id) {
       throw new MonthBudgetNotRelatedError();
     }
