@@ -14,7 +14,7 @@ export function errorHandler(
     req.log.error({ err });
     console.error(err.stack);
   }
-  res.status(500).json({
+  res.status(status).json({
     message: status < 500 ? "Invalid request" : "Something went wrong",
   });
 }

@@ -30,13 +30,14 @@ export class RegisterExpenseHandler extends RegisterExpensePort {
       this.monthBudgetRepository.findById(input.monthBudgetId),
       this.budgetRepository.findById(input.budgetId),
     ]);
-    if (monthBudget == null) {
-      throw new MonthBudgetNotFoundError();
-    }
     if (!budget?.hasMember(input.memberSub)) {
       throw new BudgetNotFoundError();
     }
     budget.assertCanWrite(input.memberSub);
+
+    if (monthBudget == null) {
+      throw new MonthBudgetNotFoundError();
+    }
 
     if (monthBudget.budgetId != budget.id) {
       throw new MonthBudgetNotRelatedError();

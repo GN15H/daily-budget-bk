@@ -32,6 +32,10 @@ export class UpdateExpenseHandler extends UpdateExpensePort {
       this.monthBudgetRepository.findById(input.monthBudgetId),
       this.budgetRepository.findById(input.budgetId),
     ]);
+    if (!budget?.hasMember(input.memberSub)) {
+      throw new BudgetNotFoundError();
+    }
+    budget.assertCanWrite(input.memberSub);
 
     if (expenseToUpdate == null) {
       throw new ExpenseNotFoundError();
@@ -39,10 +43,6 @@ export class UpdateExpenseHandler extends UpdateExpensePort {
     if (monthBudget == null) {
       throw new MonthBudgetNotFoundError();
     }
-    if (!budget?.hasMember(input.memberSub)) {
-      throw new BudgetNotFoundError();
-    }
-    budget.assertCanWrite(input.memberSub);
 
     if (expenseToUpdate.monthBudgetId != monthBudget.id) {
       throw new ExpenseNotRelatedError();
