@@ -19,7 +19,10 @@ app.listen(port, () => {
 });
 
 const auth = createAuthModule();
-const budgets = createBudgetModule({ guard: auth.guard });
+const budgets = createBudgetModule({
+  guard: auth.guard,
+  userReader: auth.userReader,
+});
 
 app.use("/auth", auth.router);
 app.use("/daily-budget", budgets.router);

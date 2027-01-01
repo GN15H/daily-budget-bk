@@ -30,8 +30,15 @@ import { UpdateExpenseController } from "./infrastructure/adapters/inbound/http/
 import { UpdateExpenseHandler } from "./application/use-cases/update-expense/update-expense.handler.ts";
 import { DeleteExpenseController } from "./infrastructure/adapters/inbound/http/controllers/delete-expense.controller.ts";
 import { DeleteExpenseHandler } from "./application/use-cases/delete-expense/delete-expense.handler.ts";
+import type { UserProfileReaderPort } from "./application/ports/outbound/user-profile-reader.port.ts";
 
-export function createBudgetModule({ guard }: { guard: RequestHandler }) {
+export function createBudgetModule({
+  guard,
+  userReader,
+}: {
+  guard: RequestHandler;
+  userReader: UserProfileReaderPort;
+}) {
   const router = express.Router();
 
   const repositories = {
@@ -40,7 +47,10 @@ export function createBudgetModule({ guard }: { guard: RequestHandler }) {
     expenseRepository: new InMemoryExpenseRepositoryAdapter(),
   };
   const handlers = {
-    getBudgetHandler: new GetBudgetHandler(repositories.budgetsRepository),
+    getBudgetHandler: new GetBudgetHandler(
+      repositories.budgetsRepository,
+      userReader,
+    ),
     getBudgetsHandler: new GetBudgetsHandler(repositories.budgetsRepository),
     getMonthExpensesHandler: new GetMonthExpensesHandler(
       repositories.expenseRepository,

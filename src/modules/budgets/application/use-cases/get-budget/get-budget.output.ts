@@ -7,8 +7,8 @@ export interface GetBudgetOutput {
   categories: { id: string; name: string; description: string }[];
   budgetMembers: {
     sub: string;
-    // name: string;
-    // email: string;
+    name?: string;
+    email?: string;
     role: BudgetMemberRole;
   }[];
 }

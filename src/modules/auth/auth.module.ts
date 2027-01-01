@@ -22,5 +22,9 @@ export function createAuthModule() {
 
   registerAuthRoutes(router, controllers);
   router.use(applicationErrorHandler(authStatusByCode));
-  return { router, guard: authGuard(identityProvider) };
+  return {
+    router,
+    guard: authGuard(identityProvider),
+    userReader: identityProvider,
+  };
 }

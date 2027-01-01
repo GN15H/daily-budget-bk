@@ -3,10 +3,11 @@ import { IdentityProviderPort } from "../../../../application/ports/outbound/ide
 import { User } from "../../../../domain/entities/user.ts";
 import type { IdentityVerifierPort } from "../../../../application/ports/outbound/identity-verifier.port.ts";
 import type { IdentityProviderOutput } from "../../../../application/ports/outbound/identity-provider.output.ts";
+import type { UserProfileReaderPort } from "../../../../../budgets/application/ports/outbound/user-profile-reader.port.ts";
 
 export class InMemoryIdentityProvider
   extends IdentityProviderPort
-  implements IdentityVerifierPort
+  implements IdentityVerifierPort, UserProfileReaderPort
 {
   private readonly JWT_SECRET = "in-memory-super-secret";
   private users: User[];
@@ -30,6 +31,30 @@ export class InMemoryIdentityProvider
       { sub: "2", email: "coc@gmail.com", hash: "123" },
     ];
   }
+  async findBySub(
+    sub: string,
+  ): Promise<{ sub: string; name?: string; email?: string }> {
+    const user = this.users.find((u) => u.sub == sub);
+    return {
+      sub: sub,
+      ...(user?.name !== undefined && { name: user.name }),
+      ...(user?.email !== undefined && { email: user.email }),
+    };
+  }
+  async findBySubs(
+    subs: string[],
+  ): Promise<{ sub: string; name?: string; email?: string }[]> {
+    let users = subs.map((sub) => {
+      const user = this.users.find((u) => u.sub == sub);
+      return {
+        sub: sub,
+        ...(user?.name !== undefined && { name: user.name }),
+        ...(user?.email !== undefined && { email: user.email }),
+      };
+    });
+    return users;
+  }
+
   async authenticate(
     email: string,
     password: string,
