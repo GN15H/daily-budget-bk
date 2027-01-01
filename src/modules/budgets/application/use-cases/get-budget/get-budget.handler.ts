@@ -24,6 +24,10 @@ export class GetBudgetHandler extends GetBudgetPort {
         name: c.name,
         description: c.description,
       })),
+      budgetMembers: budget.members.map((m) => ({
+        sub: m.sub,
+        role: m.role,
+      })),
     };
   }
 }

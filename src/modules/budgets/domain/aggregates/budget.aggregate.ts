@@ -24,7 +24,7 @@ export class BudgetAggregate {
   public readonly name: string;
   description: string;
   private categories: Category[];
-  private members: BudgetMember[];
+  private _members: BudgetMember[];
 
   constructor({
     id: budgetId,
@@ -37,7 +37,7 @@ export class BudgetAggregate {
     this.name = name;
     this.description = description;
     this.categories = categories;
-    this.members = members;
+    this._members = members;
   }
 
   static create({
@@ -62,26 +62,30 @@ export class BudgetAggregate {
     });
   }
 
+  get members(): BudgetMember[] {
+    return this._members;
+  }
+
   public assertCanWrite(sub: string): void {
-    const member = this.members.find((m) => m.sub == sub);
+    const member = this._members.find((m) => m.sub == sub);
     if (!member?.canWrite()) throw new BudgetWriteForbiddenError();
   }
 
   public assertIsOwner(sub: string): void {
-    const member = this.members.find((m) => m.sub == sub);
+    const member = this._members.find((m) => m.sub == sub);
     if (!member?.isOwner()) throw new BudgetNotOwnerError();
   }
 
   public hasMember(memberSub: string): boolean {
-    return this.members.some((m) => m.sub == memberSub);
+    return this._members.some((m) => m.sub == memberSub);
   }
 
   public addMember({ sub, role }: { sub: string; role: BudgetMemberRole }) {
-    const duplicateMember = this.members.some((m) => m.sub == sub);
+    const duplicateMember = this._members.some((m) => m.sub == sub);
     if (duplicateMember) {
       throw new DuplicateBudgetMemberError();
     }
-    this.members.push(new BudgetMember({ sub: sub, role: role }));
+    this._members.push(new BudgetMember({ sub: sub, role: role }));
   }
 
   public addCategory({
